@@ -1,40 +1,57 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { SceneSection } from "@/components/shared/SceneSection";
-import { Button } from "@/components/ui/Button";
 import { copy } from "@/data/copy";
+import { gallery } from "@/data/gallery";
 import { work } from "@/data/work";
-import type { WorkCategory } from "@/types/content";
+import { useMotionMode } from "@/hooks/useMotionMode";
 import s from "./Work.module.css";
+import { DesignCard, DevCard } from "./WorkFrames";
+import { Gallery } from "./WorkGallery";
 
-const tabs: WorkCategory[] = ["Design", "Development"];
+type Tab = "Design" | "Development" | "Painting" | "Photography";
+const tabs: Tab[] = ["Design", "Development", "Painting", "Photography"];
+// Each placeholder card gets its own colour.
+const hueOf = (i: number) => (i * 70 + 150) % 360;
 
+/**
+ * Selected work: four tabs. Design and Development are cards from data/work.ts,
+ * Paintings and Photography are a gallery from data/gallery.ts (see WorkGallery.tsx for how a piece is shown).
+ */
 export default function Work() {
-  const [tab, setTab] = useState<WorkCategory>("Design");
+  const [tab, setTab] = useState<Tab>("Design");
+  const row = useRef<HTMLDivElement>(null);
+  const mode = useMotionMode();
+  const ui = copy.work.ui;
+
+  const pick = (t: Tab, el: HTMLElement) => {
+    setTab(t);
+    // Keep the chosen pill in view when the row scrolls on a phone.
+    const r = row.current;
+    if (r) r.scrollTo({ left: el.offsetLeft - (r.clientWidth - el.offsetWidth) / 2, behavior: mode === "still" ? "auto" : "smooth" });
+  };
+
   return (
-    <SceneSection scene="sch" dim id="work" className="section">
+    <SceneSection scene="sch" dim id="work" className={`section ${mode === "still" ? s.still : ""}`}>
       <div className="wrap">
         <h2>{copy.work.title}</h2>
-        <p>{copy.work.lead}</p>
-        <div className={s.tabs} role="group" aria-label="Project type">
-          {tabs.map((t) => (
-            <Button key={t} variant={tab === t ? "dark" : "outline"} aria-pressed={tab === t} onClick={() => setTab(t)}>{t}</Button>
-          ))}
+        <div ref={row} className={s.tabs} role="group" aria-label="Project type">
+          {tabs.map((t) => <button key={t} type="button" aria-pressed={tab === t} onClick={(e) => pick(t, e.currentTarget)}>{ui.tabs[t]}</button>)}
         </div>
-        <div className={s.grid}>
-          {work.filter((w) => w.category === tab).map((w) => (
-            <article key={w.title} className="card">
-              <div className={s.ph} aria-hidden="true">
-                <svg viewBox="0 0 160 100"><path d="M20 70C50 30 80 90 110 50S140 30 145 25" fill="none" stroke="#12B76A" strokeWidth="12" strokeLinecap="round" /></svg>
-              </div>
-              <span className="chip">{w.category}</span>
-              <h3>{w.title}</h3>
-              <p className="note">{w.challenge}</p>
-              <p className="price">{w.result}</p>
-            </article>
-          ))}
-        </div>
+        {tab === "Design" && (
+          <div className={s.grid}>
+            {work.filter((w) => w.category === "Design").map((w, i) => <DesignCard key={w.title} item={w} hue={hueOf(i)} mode={mode} />)}
+          </div>
+        )}
+        {tab === "Development" && (
+          <div className={s.grid}>
+            {work.filter((w) => w.category === "Development").map((w, i) => <DevCard key={w.title} item={w} hue={hueOf(i + 3)} mode={mode} />)}
+          </div>
+        )}
+        {(tab === "Painting" || tab === "Photography") && (
+          <Gallery key={tab} category={tab} items={gallery.filter((g) => g.category === tab)} mode={mode} />
+        )}
       </div>
     </SceneSection>
   );

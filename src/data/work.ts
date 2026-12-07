@@ -5,6 +5,8 @@ import type { WorkItem } from "@/types/content";
 export const work: WorkItem[] = [
   { category: "Design", title: "Project one", frame: "phone", challenge: "Challenge: one line on the problem.", result: "Result: one number goes here." },
   { category: "Design", title: "Project two", frame: "laptop", challenge: "Challenge: one line on the problem.", result: "Result: one number goes here." },
+  { category: "Design", title: "Project five", frame: "phone", challenge: "Challenge: one line on the problem.", result: "Result: one number goes here." },
   { category: "Development", title: "Project three", url: "https://example.com", challenge: "Challenge: one line on the problem.", result: "Result: one number goes here." },
   { category: "Development", title: "Project four", url: "https://example.com", challenge: "Challenge: one line on the problem.", result: "Result: one number goes here." },
+  { category: "Development", title: "Project six", url: "https://example.com", challenge: "Challenge: one line on the problem.", result: "Result: one number goes here." },
 ];

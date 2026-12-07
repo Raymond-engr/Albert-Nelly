@@ -12,7 +12,7 @@ The Showroom is a list of **slots**. `src/components/showroom/Showroom.tsx` rend
 | `About` | `About.tsx` | server | `data/copy.ts` | `id="about"`; `scene="cv"` |
 | `Services` | `Services.tsx` | client | `data/services.ts` | `id="services"`; one card per service; each card switches the scene (hover and in view); price line may be absent |
 | `Schools` | `Schools.tsx` + `RunningCosts.tsx` | server + client | `data/packages.ts` | `id="schools"`; `scene="sch"`; 3 packages; running costs table, collapsed on phones; AI tooltip |
-| `Work` | `Work.tsx` | client | `data/work.ts` | `id="work"`; `scene="sch"` **with `dim`**; Design and Development tabs; must look good with 4 items |
+| `Work` | `Work.tsx` | client | `data/work.ts`, `data/gallery.ts` | `id="work"`; `scene="sch"` **with `dim`**; Design, Development, Paintings and Photography tabs (the first two from `work`, the last two from `gallery`); must look good with 3 items per tab |
 | `Referral` | `Referral.tsx` | client | `data/referral.ts` | `id="referral"`; `scene="net"`; four steps; "Up to 10%" band; `OpenButton type="refer"` |
 | `Partners` | `Partners.tsx` | server | `data/referral.ts` | `id="partners"`; `scene="net"`; 5 to 10 logo tiles; `OpenButton type="partner"` |
 | `Join` | `Join.tsx` | server | `data/copy.ts`, `data/site.ts` | `id="join"`; `scene="bub"`; one Sunbeam `OpenButton` |
