@@ -34,6 +34,33 @@ Read `CLAUDE.md` first, then this file top to bottom. Each phase can be done on 
 - Third-party APIs change. Where this document names a Supabase, Next.js or email-provider call, check the current documentation before relying on the exact name.
 - Add this row to the table in `CLAUDE.md` ("Which task are you doing?") if you want future assistants to find this file: `| Work on the Control Room (admin) | docs/CONTROL_ROOM_HANDOVER.md |`.
 
+### 1.1 Base branch, and the main-site files this code depends on
+
+The prototype patches (`0002` to `0006`) add **new files only** (they delete one placeholder page of their own in `0005`). They do not edit the Showroom, so they apply on any branch where those paths are free. Apply and extend them on the branch the team actually ships from (for example `hero-design`), and check before you start:
+
+```bash
+git checkout <the branch you ship from>
+git apply --check patches/0002-*.patch    # then 0003, 0004, 0005, 0006 in order
+pnpm typecheck && pnpm lint && pnpm build
+```
+
+The Control Room imports these main-site files. If your branch changed any of them, adapt the Control Room, not the site:
+
+| Imported from | What the Control Room uses |
+|---|---|
+| `src/components/ui/Button.tsx` | `buttonClass()` and the variants `outline`, `brand`, `sun`, `dark` |
+| `src/data/copy.ts` | `copy.schools.title`, `.more`, `.cta` (package preview) |
+| `src/data/services.ts`, `packages.ts`, `work.ts` | seed rows for the demo (`demo.ts`), and later the first database seed |
+| `src/data/registration.ts` | `partnerCategories` (Partners form) |
+| `src/data/site.ts` | `site.whatsappDisplay` (demo settings) |
+| `src/types/lead.ts`, `src/types/scene.ts` | `LeadType`, `SceneId` |
+| `src/app/globals.css` | the colour tokens (`--bg --ink --g --gd --mint --cloud --sun --coral --line --card --er`), their Tailwind names (`paper ink brand deep mint cloud sun coral line card danger`), the classes `card`, `chip`, `note`, `price`, `ck`, and the fonts `font-display`, `font-sans` |
+
+List them again at any time with:
+`grep -rhoE "from \"@/(components/ui|data|types)/[^\"]+\"" src/app/control-room src/components/control-room src/lib/control-room | sort -u`
+
+If `pnpm build` fails with an error that mentions `.next/dev/types/validator.ts` and a page that no longer exists, it is a stale cache from `next dev`, not a code error: stop the dev server, run `rm -rf .next`, and build again. Do this every time a patch removes or renames a route.
+
 ## 2. What the prototype contains
 
 ### 2.1 Where things are
@@ -639,6 +666,22 @@ Acceptance for Phase 4: for every row in 2.2, the role that may do it succeeds a
 
 The live site still reads `src/data/*.ts`. After this phase, prices and packages edited in the Control Room appear on the site.
 
+### 10.1 First: check which parts the root page really uses (variant two)
+
+The team plans to swap the parts of **variant two** into the root page (`docs/SWAP_INTO_MAIN.md`). So do not only edit `src/components/showroom/*`. Open `src/components/showroom/slots.ts`: the files it imports are the ones that must read the database. If variant two's parts are already re-pointed there, edit those files (`src/variants/two/*.tsx`); if not yet, make the same edit in both places, or do this phase after the swap. Read these variant two files before writing any code:
+
+| Variant two part | What it reads today | Control Room data | What to change |
+|---|---|---|---|
+| `Work.tsx` (**Selected work**) | `data/work`: `category`, `title`, `challenge`, `result`; two tabs (Design, Development); each card has a placeholder image tile, a category chip and a "Want something like this?" button that opens the form with `ctx={w.title}` | `work_items`: `category`, `title`, `challenge`, `result`, `published` (+ `image_path` in Phase 8) | Read `useSiteContent().work` (published rows only, in `position` order). Keep the tabs and keep `OpenButton type="hire" ctx={w.title}`: the project title becomes the lead's `context`, which the Control Room turns into the source "Selected work" (see 4.3). The field names already match the Control Room form, so no mapping is needed. When `image_path` exists, replace the placeholder tile with `next/image` (keep the 16:10 ratio and `aria-hidden` unless you add real alt text). |
+| `Services.tsx` | `data/services`: `scene`, `title`, `description`, `audience`, `price?`, `badge?`; each card lights its 3D object by `scene` | `services` (same fields; `price` is a JSON price display) | Build `price` with `formatPrice()`; show published rows in `position` order; never change `scene` (it drives the 3D story). |
+| `Schools.tsx` | `data/packages`, `runningCosts`, and the constant `AI_FEATURE` ("AI assistant"): a feature whose text equals it gets the tooltip | `packages.features/more` (free text), `running_costs` (naira numbers) | The tooltip match is by exact text. Keep the feature "AI assistant" spelled exactly like that in the database, or add a boolean marker later. Format running costs with `naira()` instead of the placeholder strings. Respect `featured` for the highlighted card. |
+| `Partners.tsx` | `partnerTiles` (a list of names) and the placeholder copy `partners.tileNote` and `tileLink` for every tile | `partners`: `name`, `category`, `note`, `link`, `published` | Tiles show published partner names (logos after Phase 8). The small card shows that partner's own `note` and `link`; hide the link when it is empty. This replaces the placeholder copy. |
+| `Referral.tsx`, `Join.tsx`, `Hero.tsx` | `referralSteps`, `copy.*`, `site.whatsappDisplay`, `site.email` | not edited in the Control Room, except the WhatsApp number (Settings) | Only the WhatsApp number and the "Up to 10%" band (`settings.commission_max`) may come from the database. Everything else stays in `data/`. |
+
+Rule of thumb: the Control Room edits **content** (words, prices, lists, published or not). It never edits the **structure** of a part. If variant two's part needs a field the Control Room does not have, add the field to the table, the form and the snapshot in the same patch.
+
+Also check the preview side: the live previews in the Control Room (`src/components/control-room/pricing/Previews.tsx`) copy **main's** card style. When variant two's cards become the live ones, restyle the previews to match (or render the real part inside the preview frame), so what the admin sees is what visitors see. Add this to the design to-dos in 14.1.
+
 1. **Server reader** `src/lib/site-content.ts` (`server-only`): returns `{ services, packages, runningCosts, work, partners, whatsappNumber, templates }` for published rows only. Use the admin client, or the anon client with the `anon` policies from 6.5. Build each price line with `formatPrice()` from `src/lib/control-room/price.ts` (it is pure and works on the server).
 2. **Fallback.** If Supabase is not configured or a query fails, return the static values from `src/data/` so the site never breaks (the demo mode promise).
 3. **Provider.** Add `src/providers/SiteContentProvider.tsx` and a `useSiteContent()` hook. In `src/app/page.tsx` (a server component) await the reader and pass the result to `Showroom` as a new **optional** prop `content`, which `ShowroomProviders` puts in the provider. Slots stay prop-less: `Services`, `Schools`, `Work`, `Partners` read `useSiteContent()` instead of importing `data/services.ts` and friends. `data/` remains the default and the fallback; do not delete it. The variants (`/one` to `/four`) can keep using `data/` until someone swaps them.
@@ -724,6 +767,7 @@ These are decisions and drawings a designer (or the owner with Claude Design) mu
 - **Density and tables:** decide sort and column controls for Leads and the Activity log once there is real data (the prototype has only filters).
 - **Confirmation patterns for money:** the wording of the "record payment" screen and what a "correcting payment" looks like in the list (a visible link between a payment and its correction is optional, the ledger itself was postponed).
 - **Optional "Add lead by hand"** (a customer who messages on WhatsApp without using the form) and "Create referrer or partner from a lead" actions.
+- **Preview look.** The pricing and package previews use main's card style. When variant two's parts go live, restyle them to match (see 10.1).
 - **Help text and empty states in plain language** (currently written by the developer, review them).
 
 ### 14.2 Emails (three templates)
@@ -781,4 +825,4 @@ Welcome (for "keep me updated"), Birthday (greeting, a "10% off, reply on WhatsA
 | `0014-uploads` | Phase 8. |
 | `0015-hardening` | Phase 9 items that are code (headers, rate limits, logging). |
 
-Each patch description lists: new dependencies, new environment variables, anything to run after applying (migrations, seed scripts), and the acceptance checks from this file.
+Each patch description lists: new dependencies, new environment variables, anything to run after applying (migrations, seed scripts), and the acceptance checks from this file. Build every new patch against the branch the team ships from (see 1.1) and run `git apply --check` on a clean checkout of it before handing it over.
