@@ -4,6 +4,7 @@ import { useEffect, useRef, type RefObject } from "react";
 // three@0.128 on purpose: it is the exact version the approved HTML prototype rendered with, so the scenes look identical.
 import * as THREE from "three-r128";
 import { reportFps } from "@/lib/motion";
+import { isDarkTheme } from "@/lib/theme";
 import type { SceneId } from "@/types/scene";
 import { glbUrl, SCENE_ORDER, type Shared } from "./scenes";
 
@@ -96,7 +97,6 @@ export default function StageGL({ shared, lite, still, onReady }: { shared: RefO
       loader = new Ctor();
     })();
 
-    const dark = matchMedia("(prefers-color-scheme: dark)");
     const prepare = (root: THREE.Group, id: SceneId): Item => {
       const it: Item = { root, mats: [], strokes: [], hv: 0 };
       root.visible = false;
@@ -177,7 +177,7 @@ export default function StageGL({ shared, lite, still, onReady }: { shared: RefO
         if (!it.root.visible) return;
         it.mats.forEach((m) => {
           m.opacity = a;
-          if (id === "wire") (m as THREE.MeshStandardMaterial).emissiveIntensity = dark.matches ? 0.7 * (1 - sh.w.cv) : 0;
+          if (id === "wire") (m as THREE.MeshStandardMaterial).emissiveIntensity = isDarkTheme() ? 0.7 * (1 - sh.w.cv) : 0;
         });
         it.hv += ((sh.hl === id ? 1 : 0) - it.hv) * 0.12;
         it.root.scale.setScalar(1 + 0.07 * it.hv);

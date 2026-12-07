@@ -57,7 +57,7 @@ export default function Stage() {
   const ready = useCallback(() => setGl(true), []);
 
   // Full, Light or Still comes from the shared engine (src/lib/motion.ts) and changes while the page is open.
-  // On top of it, 4 cores or fewer top out at Light, unless NEXT_PUBLIC_MOTION_MODE pins a mode in development.
+  // On top of it, 4 cores or fewer top out at Light, unless NEXT_PUBLIC_MOTION_MODE pins a mode.
   const engine = useMotionMode();
   const mode = !forcedMotionMode() && weak && engine === "full" ? "light" : engine;
   const still = mode === "still", full = mode === "full";
