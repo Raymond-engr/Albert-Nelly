@@ -40,18 +40,31 @@ describe("Media Helpers", () => {
   });
 
   it("validates allowed partner logo formats and sizes", () => {
-    // Valid SVG
-    const res1 = validateUpload("partner", "image/svg+xml", 40 * 1024);
-    expect(res1.valid).toBe(true);
+    const allowedMimes = [
+      "image/svg+xml",
+      "image/webp",
+      "image/png",
+      "image/jpeg",
+      "image/gif",
+      "image/avif",
+      "image/x-icon",
+      "image/vnd.microsoft.icon",
+      "image/bmp",
+    ];
 
-    // Over 100 KB logo rejected
-    const res2 = validateUpload("partner", "image/png", 120 * 1024);
-    expect(res2.valid).toBe(false);
-    expect(res2.error).toContain("exceeds the maximum limit");
+    for (const mime of allowedMimes) {
+      expect(validateUpload("partner", mime, 5 * 1024 * 1024).valid).toBe(true);
+    }
+
+    // Over 5 MB logo rejected
+    const tooLarge = validateUpload("partner", "image/png", 5 * 1024 * 1024 + 1);
+    expect(tooLarge.valid).toBe(false);
+    expect(tooLarge.error).toContain("exceeds the maximum limit of 5 MB");
 
     // Disallowed MIME
-    const res3 = validateUpload("partner", "image/jpeg", 50 * 1024);
-    expect(res3.valid).toBe(false);
+    const unsupported = validateUpload("partner", "application/pdf", 50 * 1024);
+    expect(unsupported.valid).toBe(false);
+    expect(unsupported.error).toContain("Unsupported file type");
   });
 
   it("derives deterministic storage paths based on entity type and content type", () => {
@@ -59,6 +72,12 @@ describe("Media Helpers", () => {
     expect(getStoragePath("work", "w123", "image/png")).toBe("work/w123.png");
     expect(getStoragePath("partner", "p456", "image/svg+xml")).toBe("partners/p456.svg");
     expect(getStoragePath("partner", "p456", "image/webp")).toBe("partners/p456.webp");
+    expect(getStoragePath("partner", "p456", "image/jpeg")).toBe("partners/p456.jpg");
+    expect(getStoragePath("partner", "p456", "image/gif")).toBe("partners/p456.gif");
+    expect(getStoragePath("partner", "p456", "image/avif")).toBe("partners/p456.avif");
+    expect(getStoragePath("partner", "p456", "image/x-icon")).toBe("partners/p456.ico");
+    expect(getStoragePath("partner", "p456", "image/vnd.microsoft.icon")).toBe("partners/p456.ico");
+    expect(getStoragePath("partner", "p456", "image/bmp")).toBe("partners/p456.bmp");
   });
 
   it("resolves public storage URLs cleanly", () => {
