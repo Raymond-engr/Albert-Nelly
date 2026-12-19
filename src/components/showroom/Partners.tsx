@@ -23,18 +23,23 @@ export default function Partners() {
             const logoPath = partnerLogos?.[t];
             const logoUrl = getPublicMediaUrl(logoPath);
             return (
-              <div key={t} className={s.logo}>
+              <div key={t} className={logoUrl ? `${s.logo} ${s.logoWithBadge}` : s.logo}>
                 {logoUrl ? (
-                  <Image
-                    src={logoUrl}
-                    alt={t}
-                    width={140}
-                    height={40}
-                    unoptimized={/\.(svg|ico|bmp|gif)$/i.test(logoUrl)}
-                    className="max-h-8 w-auto object-contain"
-                  />
+                  <>
+                    <span className={s.badge}>
+                      <Image
+                        src={logoUrl}
+                        alt={t}
+                        width={48}
+                        height={48}
+                        unoptimized={/\.(svg|ico|bmp|gif)$/i.test(logoUrl)}
+                        className={s.mark}
+                      />
+                    </span>
+                    <span className={s.name}>{t}</span>
+                  </>
                 ) : (
-                  t
+                  <span className={s.name}>{t}</span>
                 )}
               </div>
             );

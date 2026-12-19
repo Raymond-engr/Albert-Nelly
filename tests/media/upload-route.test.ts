@@ -17,13 +17,15 @@ describe("POST /api/control-room/uploads", () => {
       eq: vi.fn().mockResolvedValue({ data: null, error: null }),
     });
 
+    const createSignedUploadUrlSpy = vi.fn().mockResolvedValue({
+      data: { signedUrl: "https://xyz.storage.supabase.co/upload?token=abc", token: "abc" },
+      error: null,
+    });
+
     const mockSupabase = {
       storage: {
         from: vi.fn().mockReturnValue({
-          createSignedUploadUrl: vi.fn().mockResolvedValue({
-            data: { signedUrl: "https://xyz.storage.supabase.co/upload?token=abc", token: "abc" },
-            error: null,
-          }),
+          createSignedUploadUrl: createSignedUploadUrlSpy,
         }),
       },
       from: vi.fn().mockImplementation((table: string) => {
@@ -58,6 +60,7 @@ describe("POST /api/control-room/uploads", () => {
     expect(json.ok).toBe(true);
     expect(json.data.signedUrl).toContain("token=abc");
     expect(json.data.path).toBe("work/item-123.webp");
+    expect(createSignedUploadUrlSpy).toHaveBeenCalledWith("work/item-123.webp", { upsert: true });
   });
 
   it("rejects unauthorized staff roles like sales", async () => {
