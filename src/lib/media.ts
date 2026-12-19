@@ -8,12 +8,30 @@ export const LIMITS = {
     defaultExt: "webp",
   },
   partner: {
-    maxBytes: 100 * 1024, // 100 KB hard limit
-    budgetBytes: 100 * 1024,
-    allowedMime: ["image/svg+xml", "image/webp", "image/png"],
+    maxBytes: 5 * 1024 * 1024, // 5 MB hard limit
+    budgetBytes: 5 * 1024 * 1024,
+    allowedMime: [
+      "image/svg+xml",
+      "image/webp",
+      "image/png",
+      "image/jpeg",
+      "image/gif",
+      "image/avif",
+      "image/x-icon",
+      "image/vnd.microsoft.icon",
+      "image/bmp",
+    ],
     defaultExt: "webp",
   },
 } as const;
+
+function formatByteLimit(bytes: number): string {
+  if (bytes >= 1024 * 1024) {
+    const mb = bytes / (1024 * 1024);
+    return `${Number.isInteger(mb) ? mb : mb.toFixed(1)} MB`;
+  }
+  return `${Math.round(bytes / 1024)} KB`;
+}
 
 export function validateUpload(
   entityType: "work" | "partner",
@@ -34,10 +52,9 @@ export function validateUpload(
   }
 
   if (size > config.maxBytes) {
-    const limitKb = Math.round(config.maxBytes / 1024);
     return {
       valid: false,
-      error: `File size exceeds the maximum limit of ${limitKb} KB.`,
+      error: `File size exceeds the maximum limit of ${formatByteLimit(config.maxBytes)}.`,
     };
   }
 
@@ -59,6 +76,10 @@ export function getStoragePath(
   if (mime.includes("svg")) ext = "svg";
   else if (mime.includes("png")) ext = "png";
   else if (mime.includes("jpeg") || mime.includes("jpg")) ext = "jpg";
+  else if (mime.includes("gif")) ext = "gif";
+  else if (mime.includes("avif")) ext = "avif";
+  else if (mime.includes("icon")) ext = "ico";
+  else if (mime.includes("bmp")) ext = "bmp";
 
   const folder = entityType === "work" ? "work" : "partners";
   return `${folder}/${entityId}.${ext}`;
