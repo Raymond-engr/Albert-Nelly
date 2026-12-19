@@ -8,7 +8,9 @@ import { can } from "@/lib/control-room/roles";
 import { useDb, useSession } from "@/lib/control-room/store";
 import { toast } from "@/lib/control-room/toast";
 import { urlOk } from "@/lib/control-room/validate";
-import { validateUpload, getPublicMediaUrl } from "@/lib/media";
+import { LIMITS, validateUpload, getPublicMediaUrl } from "@/lib/media";
+
+const PARTNER_LOGO_ACCEPT = LIMITS.partner.allowedMime.join(",");
 import type { Partner } from "@/lib/control-room/types";
 import { ConfirmModal } from "../ui/ConfirmModal";
 import { Field, inputCls } from "../ui/Field";
@@ -143,7 +145,7 @@ function PartnerForm({ item, onClose }: { item: Partner | null; onClose: () => v
       </Field>
 
       {/* Logo attachment & preview */}
-      <Field id="pt-logo" label="Partner logo (SVG, WebP, or PNG, max 100 KB)" error={errors.logo}>
+      <Field id="pt-logo" label="Partner logo (SVG, PNG, JPG, WebP, GIF, AVIF, ICO, or BMP, max 5 MB)" error={errors.logo}>
         {previewUrl ? (
           <div className="flex flex-col gap-2">
             <div className="relative flex h-20 w-44 items-center justify-center rounded-xl border border-line bg-cloud p-2">
@@ -153,7 +155,7 @@ function PartnerForm({ item, onClose }: { item: Partner | null; onClose: () => v
             <div className="flex items-center gap-2">
               <label className={btn("outline", "sm") + " cursor-pointer"}>
                 Replace logo
-                <input ref={fileInputRef} type="file" accept="image/svg+xml,image/webp,image/png" className="hidden" onChange={handleFileChange} />
+                <input ref={fileInputRef} type="file" accept={PARTNER_LOGO_ACCEPT} className="hidden" onChange={handleFileChange} />
               </label>
               <button type="button" className={btn("ghost", "sm")} onClick={handleRemoveLogo}>
                 Remove
@@ -164,8 +166,8 @@ function PartnerForm({ item, onClose }: { item: Partner | null; onClose: () => v
           <label className="flex h-24 max-w-sm cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-line bg-cloud/50 hover:bg-cloud transition p-4 text-center">
             <span className="text-ink/60 mb-1"><Icon name="link" size={20} /></span>
             <span className="text-sm font-semibold">Upload logo</span>
-            <span className="text-xs text-ink/60">SVG, WebP, or PNG under 100 KB</span>
-            <input ref={fileInputRef} type="file" accept="image/svg+xml,image/webp,image/png" className="hidden" onChange={handleFileChange} />
+            <span className="text-xs text-ink/60">SVG, PNG, JPG, WebP, GIF, AVIF, ICO, or BMP under 5 MB</span>
+            <input ref={fileInputRef} type="file" accept={PARTNER_LOGO_ACCEPT} className="hidden" onChange={handleFileChange} />
           </label>
         )}
       </Field>

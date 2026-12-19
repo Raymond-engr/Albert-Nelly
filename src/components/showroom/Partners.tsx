@@ -30,7 +30,7 @@ export default function Partners() {
                     alt={t}
                     width={140}
                     height={40}
-                    unoptimized={logoUrl.endsWith(".svg")}
+                    unoptimized={/\.(svg|ico|bmp|gif)$/i.test(logoUrl)}
                     className="max-h-8 w-auto object-contain"
                   />
                 ) : (
