@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { SocialLinks } from "@/components/shared/SocialLinks";
 import { isFilled, legal, privacyIntro, privacySections } from "@/data/legal";
 import { site } from "@/data/site";
 
@@ -56,6 +57,7 @@ export default function PrivacyPolicyPage() {
             <li>Address: {legal.address}</li>
             <li>WhatsApp: {site.whatsappDisplay}</li>
           </ul>
+          <SocialLinks variant="list" className="mt-3" />
         </section>
       </div>
     </main>

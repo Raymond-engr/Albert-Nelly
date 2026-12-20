@@ -14,17 +14,18 @@
   --line: #cfe0d6;
   --card: #ffffff;
   --er: #b42318;
+  --logo: #055b04; /* the logo green on light; follows --ink on dark */
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #06281e; --ink: #e9f8f0; --gd: #4fd69c; --mint: #0c3a2b; --cloud: #0a3326;
-    --line: #1f5c45; --card: #0a3326; --er: #ff8a7a; color-scheme: dark;
+    --line: #1f5c45; --card: #0a3326; --er: #ff8a7a; --logo: #e9f8f0; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #06281e; --ink: #e9f8f0; --gd: #4fd69c; --mint: #0c3a2b; --cloud: #0a3326;
-  --line: #1f5c45; --card: #0a3326; --er: #ff8a7a; color-scheme: dark;
+  --line: #1f5c45; --card: #0a3326; --er: #ff8a7a; --logo: #e9f8f0; color-scheme: dark;
 }
 
 /* Tailwind's dark: variant follows the theme setting (src/lib/theme.ts), not only the device. */

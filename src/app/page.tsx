@@ -71,6 +71,8 @@ export default async function Home() {
         url: SEO_SITE_URL,
         description: seo.description,
         ...(logo && { logo, image: logo }),
+        email: site.email,
+        telephone: site.whatsappDisplay,
         address,
         areaServed: [{ "@type": "Country", name: "Nigeria" }, "Worldwide"],
         contactPoint: [
@@ -78,6 +80,8 @@ export default async function Home() {
             "@type": "ContactPoint",
             contactType: "customer service",
             url: `https://wa.me/${content.whatsappNumber}`,
+            email: site.email,
+            telephone: site.whatsappDisplay,
             availableLanguage: "English",
           },
         ],
