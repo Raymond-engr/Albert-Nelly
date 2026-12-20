@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import Image from "next/image";
 import { OpenButton } from "@/components/shared/OpenButton";
 import { copy } from "@/data/copy";
+import { getPublicMediaUrl } from "@/lib/media";
 import type { WorkItem } from "@/types/content";
 import type { MotionMode } from "@/types/motion";
 import { Natural, Pic } from "./WorkPic";
@@ -17,6 +19,15 @@ const host = (url: string) => {
     return url;
   }
 };
+
+/** A project with a real image from the media bucket shows that picture instead of the device frame. */
+function RealShot({ url, title }: { url: string; title: string }) {
+  return (
+    <div className={`${s.tile} ${s.shotTile}`}>
+      <Image src={url} alt={title} width={640} height={480} className={s.shot} />
+    </div>
+  );
+}
 
 /** Placeholder phone screen drawn in CSS. Shown until a project has real screens. */
 function Mock({ hue, i }: { hue: number; i: number }) {
@@ -50,10 +61,12 @@ export function DesignCard({ item, hue, mode }: { item: WorkItem; hue: number; m
   const track = useRef<HTMLDivElement>(null);
   const screens = item.screens?.length ? item.screens : null;
   const count = screens ? screens.length : 3;
+  const imageUrl = !screens ? getPublicMediaUrl(item.imagePath) : null;
   const step = (d: number) => track.current?.scrollBy({ left: d * track.current.clientWidth, behavior: mode === "still" ? "auto" : "smooth" });
 
   return (
     <article className={s.card}>
+      {imageUrl ? <RealShot url={imageUrl} title={item.title} /> : (
       <div className={s.tile}>
         <div className={item.frame === "laptop" ? s.laptop : s.phone}>
           <div ref={track} className={s.track} onScroll={(e) => setAt(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}>
@@ -70,6 +83,7 @@ export function DesignCard({ item, hue, mode }: { item: WorkItem; hue: number; m
           {Array.from({ length: count }, (_, k) => <i key={k} className={`${s.dot} ${k === at ? s.dotOn : ""}`} />)}
         </div>
       </div>
+      )}
       <span className={s.chip}>{item.category}</span>
       <h3>{item.title}</h3>
       <p className={s.note}>{item.challenge}</p>
@@ -91,6 +105,7 @@ export function DevCard({ item, hue, mode }: { item: WorkItem; hue: number; mode
   const view = useRef<HTMLDivElement>(null);
   const raf = useRef(0);
   const [playing, setPlaying] = useState(false);
+  const imageUrl = !item.shot ? getPublicMediaUrl(item.imagePath) : null;
 
   const stop = () => cancelAnimationFrame(raf.current);
   const run = (down: boolean) => {
@@ -119,6 +134,7 @@ export function DevCard({ item, hue, mode }: { item: WorkItem; hue: number; mode
 
   return (
     <article className={s.card}>
+      {imageUrl ? <RealShot url={imageUrl} title={item.title} /> : (
       <div className={s.tile}>
         <div className={s.browser} onPointerEnter={(e) => hover(e, true)} onPointerLeave={(e) => hover(e, false)}>
           <div className={s.bbar}><i /><i /><i /><span>{item.url ? host(item.url) : ""}</span></div>
@@ -143,6 +159,7 @@ export function DevCard({ item, hue, mode }: { item: WorkItem; hue: number; mode
           </button>
         )}
       </div>
+      )}
       <span className={s.chip}>{item.category}</span>
       <h3>{item.title}</h3>
       <p className={s.note}>{item.challenge}</p>

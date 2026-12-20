@@ -53,6 +53,10 @@
 .pgBan { height: 110px; background: hsl(var(--h) 55% 38%); }
 .pgFoot { height: 70px; background: #222; }
 
+/* A real project image from the media bucket (CMS). It replaces the device frame, and the picture shows whole. */
+.shotTile { aspect-ratio: 4 / 3; background: var(--cloud); }
+.shot { width: 100%; height: 100%; object-fit: contain; }
+
 /* Development: a browser frame whose page scrolls, with a phone shot in the corner. */
 .browser { inset: 9% 6% 6%; border-width: 2px; border-radius: 10px; }
 .bbar { height: 24px; display: flex; align-items: center; gap: 4px; padding: 0 8px; background: var(--mint); border-bottom: 1px solid var(--line); font-size: 11px; color: var(--ink); }

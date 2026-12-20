@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { SceneSection } from "@/components/shared/SceneSection";
 import { copy } from "@/data/copy";
 import { gallery } from "@/data/gallery";
-import { work } from "@/data/work";
+import { useSiteContent } from "@/providers/SiteContentProvider";
 import { useMotionMode } from "@/hooks/useMotionMode";
 import s from "./Work.module.css";
 import { DesignCard, DevCard } from "./WorkFrames";
@@ -16,13 +16,14 @@ const tabs: Tab[] = ["Design", "Development", "Painting", "Photography"];
 const hueOf = (i: number) => (i * 70 + 150) % 360;
 
 /**
- * Selected work: four tabs. Design and Development are cards from data/work.ts,
+ * Selected work: four tabs. Design and Development are cards from the site content (the control room, with data/work.ts as the fallback),
  * Paintings and Photography are a gallery from data/gallery.ts (see WorkGallery.tsx for how a piece is shown).
  */
 export default function Work() {
   const [tab, setTab] = useState<Tab>("Design");
   const row = useRef<HTMLDivElement>(null);
   const mode = useMotionMode();
+  const { work } = useSiteContent();
   const ui = copy.work.ui;
 
   const pick = (t: Tab, el: HTMLElement) => {

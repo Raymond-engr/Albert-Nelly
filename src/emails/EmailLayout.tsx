@@ -1,0 +1,145 @@
+import * as React from "react";
+import {
+  Html,
+  Head,
+  Body,
+  Container,
+  Section,
+  Heading,
+  Text,
+  Link,
+  Hr,
+  Preview,
+} from "@react-email/components";
+
+const DEFAULT_WA_DIGITS = "2348149673898";
+
+export function getContactWhatsAppUrl(): string {
+  const configured = (process.env.NEXT_PUBLIC_WA_NUMBER ?? "").replace(/\D/g, "");
+  const digits = configured && !/^2340+$/.test(configured) ? configured : DEFAULT_WA_DIGITS;
+  return `https://wa.me/${digits}`;
+}
+
+export interface EmailLayoutProps {
+  preview: string;
+  heading: string;
+  unsubscribeUrl?: string;
+  children: React.ReactNode;
+}
+
+export function EmailLayout({
+  preview,
+  heading,
+  unsubscribeUrl = "https://albertnelly.com/unsubscribe",
+  children,
+}: EmailLayoutProps) {
+  return (
+    <Html lang="en">
+      <Head />
+      <Preview>{preview}</Preview>
+      <Body style={emailStyles.main}>
+        <Container style={emailStyles.container}>
+          <Section style={emailStyles.header}>
+            <Text style={emailStyles.logoText}>Albert Nelly</Text>
+          </Section>
+
+          <Section style={emailStyles.heroBanner}>
+            <Heading as="h1" style={emailStyles.heroHeading}>
+              {heading}
+            </Heading>
+          </Section>
+
+          <Section style={emailStyles.content}>{children}</Section>
+
+          <Hr style={emailStyles.divider} />
+
+          <Section style={emailStyles.footer}>
+            <Text style={emailStyles.footerText}>
+              Albert Nelly. You are receiving this email because you registered on our website.{" "}
+              <Link href={unsubscribeUrl} style={emailStyles.footerLink}>
+                Unsubscribe
+              </Link>
+            </Text>
+          </Section>
+        </Container>
+      </Body>
+    </Html>
+  );
+}
+
+export const emailStyles: Record<string, React.CSSProperties> = {
+  main: {
+    backgroundColor: "#FAF8F5",
+    fontFamily: "Arial, Helvetica, sans-serif",
+    padding: "20px 0",
+  },
+  container: {
+    maxWidth: "600px",
+    margin: "0 auto",
+    backgroundColor: "#FFFFFF",
+    borderRadius: "12px",
+    overflow: "hidden",
+    border: "1px solid #E5E7EB",
+  },
+  header: {
+    padding: "20px 24px",
+    borderBottom: "1px solid #F3F4F6",
+  },
+  logoText: {
+    fontSize: "18px",
+    fontWeight: "bold",
+    color: "#06281E",
+    margin: 0,
+  },
+  heroBanner: {
+    backgroundColor: "#E9F8F0",
+    padding: "32px 24px",
+  },
+  heroHeading: {
+    fontSize: "26px",
+    fontWeight: "bold",
+    color: "#06281E",
+    margin: 0,
+    lineHeight: "1.2",
+  },
+  content: {
+    padding: "24px",
+  },
+  paragraph: {
+    fontSize: "15px",
+    lineHeight: "1.6",
+    color: "#06281E",
+    margin: "0 0 16px 0",
+  },
+  btnContainer: {
+    marginTop: "24px",
+    marginBottom: "16px",
+  },
+  primaryButton: {
+    backgroundColor: "#F7B733",
+    color: "#06281E",
+    fontWeight: "bold",
+    fontSize: "15px",
+    padding: "12px 24px",
+    borderRadius: "9999px",
+    textDecoration: "none",
+    display: "inline-block",
+  },
+  divider: {
+    borderTop: "1px solid #E9F8F0",
+    margin: 0,
+  },
+  footer: {
+    padding: "20px 24px",
+  },
+  footerText: {
+    fontSize: "12px",
+    color: "#42594E",
+    lineHeight: "1.5",
+    margin: 0,
+  },
+  footerLink: {
+    color: "#06281E",
+    textDecoration: "underline",
+  },
+};
