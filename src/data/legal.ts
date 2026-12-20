@@ -1,12 +1,14 @@
 /**
  * Privacy policy content. Edit the text here, not in the page.
- * TODO(placeholders): fill in `address` and `email` below. Values in [square brackets] are shown as plain
- * text on the page (never as a link) until they are replaced.
+ * TODO(placeholder): fill in `address` below. A value in [square brackets] is shown as plain text on the
+ * page (never as a link) until it is replaced. The contact email comes from src/data/site.ts.
  */
+import { site } from "./site";
+
 export const legal = {
   businessName: "Albert Nelly Digital Services",
   address: "[Registered business address to be added]",
-  email: "[Privacy contact email to be added]",
+  email: site.email,
   lastUpdated: "20 December 2026",
   regulator: { name: "Nigeria Data Protection Commission (NDPC)", url: "https://ndpc.gov.ng" },
 } as const;

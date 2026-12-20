@@ -12,7 +12,7 @@ import {
   Preview,
 } from "@react-email/components";
 
-const DEFAULT_WA_DIGITS = "2348149673898";
+const DEFAULT_WA_DIGITS = "2347047606673";
 
 export function getContactWhatsAppUrl(): string {
   const configured = (process.env.NEXT_PUBLIC_WA_NUMBER ?? "").replace(/\D/g, "");

@@ -1,5 +1,6 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import { site } from "@/data/site";
 
 /**
  * Canonical production origin. Fixed on purpose (not SITE_URL, which is "localhost" in dev),
@@ -18,13 +19,8 @@ export const isReal = (v: string | undefined | null): v is string => !!v && !v.i
  * left out of the structured data, so nothing broken is published.
  */
 export const orgProfile = {
-  // Public profile URLs, e.g. "https://www.instagram.com/yourhandle".
-  sameAs: [
-    `https://www.instagram.com/${PLACEHOLDER}`,
-    `https://www.linkedin.com/company/${PLACEHOLDER}`,
-    `https://x.com/${PLACEHOLDER}`,
-    `https://www.facebook.com/${PLACEHOLDER}`,
-  ],
+  // Public profiles come from site.socials (src/data/site.ts).
+  sameAs: site.socials.map((x) => x.url),
   // Business address. The country is already set to Nigeria.
   streetAddress: PLACEHOLDER,
   addressLocality: PLACEHOLDER, // city, e.g. "Benin City"
