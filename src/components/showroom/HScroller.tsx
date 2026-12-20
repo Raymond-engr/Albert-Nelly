@@ -15,6 +15,10 @@ type Props = {
   mode: MotionMode;
   /** "stretch" gives every card the height of the tallest one. "start" lets each card keep its own height. */
   align?: "stretch" | "start";
+  /** "cards" (default): every item is the same width, 3, 2 or 1.15 in view. "free": each item keeps the width of its content, and a row that fits is centred. */
+  size?: "cards" | "free";
+  /** Space between items in px. Default 16. */
+  gap?: number;
   /** 0 to 1: how far the row has scrolled. Called while it scrolls, and with 0 when the row goes away. Used by Work to nudge the dimmed 3D. */
   onProgress?: (p: number) => void;
   children: ReactNode;
@@ -27,7 +31,7 @@ type Props = {
  * Touch swipes and trackpads scroll natively. A mouse can drag (not from a button, link, slider or [data-nodrag] area). Arrows show from 600 px up.
  * Full mode: cards at the edges sit back a little (scale and fade, driven by scroll). Light: snapping and arrows only. Still: no smooth scrolling, no effects.
  */
-export function HScroller({ label, mode, align = "stretch", onProgress, children }: Props) {
+export function HScroller({ label, mode, align = "stretch", size = "cards", gap, onProgress, children }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const [fits, setFits] = useState(true);
@@ -137,10 +141,10 @@ export function HScroller({ label, mode, align = "stretch", onProgress, children
     t.scrollTo({ left: to, behavior: behavior() });
   };
 
-  const cls = [s.root, mode === "full" ? s.full : "", mode === "still" ? s.still : "", align === "start" ? s.start : "", fits ? s.fits : ""].filter(Boolean).join(" ");
+  const cls = [s.root, mode === "full" ? s.full : "", mode === "still" ? s.still : "", align === "start" ? s.start : "", size === "free" ? s.free : "", fits ? s.fits : ""].filter(Boolean).join(" ");
 
   return (
-    <div ref={root} className={cls} style={{ "--p": 0, "--vw": 1 } as CSSProperties}>
+    <div ref={root} className={cls} style={{ "--p": 0, "--vw": 1, "--gap": gap ? `${gap}px` : undefined } as CSSProperties}>
       <div
         ref={track}
         className={s.track}

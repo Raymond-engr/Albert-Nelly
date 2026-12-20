@@ -21,6 +21,11 @@
 /* Full: cards at the edges sit back. --e is 0 inside the row and 1 outside (set while scrolling). */
 .full .item { opacity: calc(1 - var(--e, 0) * 0.5); transform: scale(calc(1 - var(--e, 0) * 0.04)); transform-origin: 50% 40%; }
 
+/* Free size (Highlights): an item is as wide as its content. A short row sits in the middle. */
+.free .item { flex: 0 0 auto; }
+.free .item > * { flex: 0 0 auto; }
+.free.fits .track { justify-content: center; }
+
 .foot { display: flex; align-items: center; gap: 20px; margin-top: 18px; }
 /* The line is the whole row. The green part is the share in view and slides as you scroll. */
 .bar { position: relative; flex: 1; height: 3px; border-radius: 99px; background: color-mix(in srgb, var(--ink) 14%, transparent); }

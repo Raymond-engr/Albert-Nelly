@@ -1,5 +1,6 @@
 import { requireStaff, handle, HttpError } from "@/lib/control-room/server/guard";
-import { validateUpload, getStoragePath, getPublicMediaUrl, MEDIA_BUCKET } from "@/lib/media";
+import { can } from "@/lib/control-room/roles";
+import { validateUpload, getStoragePath, getPublicMediaUrl, MEDIA_BUCKET, type MediaEntity } from "@/lib/media";
 
 export async function POST(req: Request) {
   return handle(async () => {
@@ -9,7 +10,7 @@ export async function POST(req: Request) {
       throw new HttpError(403, "You do not have permission to upload media.");
     }
 
-    let body: { entityType?: "work" | "partner"; entityId?: string; contentType?: string; size?: number };
+    let body: { entityType?: MediaEntity; entityId?: string; contentType?: string; size?: number };
     try {
       body = await req.json();
     } catch {
@@ -21,8 +22,15 @@ export async function POST(req: Request) {
       throw new HttpError(400, "Missing required upload parameters (entityType, entityId, contentType, size).");
     }
 
-    if (entityType !== "work" && entityType !== "partner") {
-      throw new HttpError(400, "entityType must be 'work' or 'partner'.");
+    if (entityType !== "work" && entityType !== "partner" && entityType !== "highlight") {
+      throw new HttpError(400, "entityType must be 'work', 'partner' or 'highlight'.");
+    }
+    if (entityType === "highlight" && !can(staff.role, "highlights", "edit")) {
+      throw new HttpError(403, "You do not have permission to upload media.");
+    }
+    // The id becomes part of the storage path, so it may only hold safe characters.
+    if (!/^[A-Za-z0-9_-]{1,80}$/.test(entityId)) {
+      throw new HttpError(400, "entityId may only contain letters, numbers, dashes and underscores.");
     }
 
     const validation = validateUpload(entityType, contentType, size);

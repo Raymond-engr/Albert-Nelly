@@ -43,6 +43,8 @@ One line per patch: `date | patch | slots | source | deps added`.
 
 2026-12-20 | 0017-work-horizontal-scroller | Work (main), Stage, StageGL | new: HScroller.tsx + HScroller.module.css; every Selected works tab is one row that scrolls sideways once the cards no longer fit (3 in view on desktop, 2 on tablet, 1 plus a sliver on a phone; arrows from 600 px, a progress line, mouse drag, Full mode edge scale and fade); the row's progress turns the dimmed 3D object a little (Shared gets `wpT`, `wp`; scenes.ts gets WP_EVENT); the Paintings and Photography wall is now a row instead of columns; new copy.work.ui keys scrollPrev, scrollNext, rowLabel | none
 
+2026-12-21 | 0018-highlights | Join slot (main), new Highlights section, Control Room | new: Highlights.tsx, HighlightViewer.tsx, JoinAndHighlights.tsx (main's Join slot is now Join then Highlights; Highlights is not a slot and renders nothing until the control room has one published), HighlightsScreen.tsx, /api/control-room/highlights routes, migration 20261221090000_create_highlights.sql; HScroller gains `size="free"` and `gap`; `images.qualities` [75, 90, 100]; Selected work's 3D nudge now only applies while that section is active; new copy.highlights | none (run the migration once)
+
 2026-12-20 | 0006-contact-details-and-socials | site.ts, Footer, Join, seo.ts, legal.ts, EmailLayout, .env.example | new: SocialIcons.tsx, SocialLinks.tsx; site.socials | none
 
 2026-12-20 | 0007-brand-logo-and-favicon | Nav, Footer, 404, emails, favicon, OG, JSON-LD logo | new: src/components/shared/Logo.tsx, --logo token, icon.svg/favicon.ico/apple-icon.png, public/logo.png, email-logo.png, og-image.png | none

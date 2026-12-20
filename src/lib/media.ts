@@ -7,6 +7,13 @@ export const LIMITS = {
     allowedMime: ["image/webp", "image/png", "image/jpeg"],
     defaultExt: "webp",
   },
+  /** Photos from a phone camera and WhatsApp chat screenshots. Kept as uploaded; the site's image optimiser makes the smaller versions. */
+  highlight: {
+    maxBytes: 12 * 1024 * 1024, // 12 MB hard limit
+    budgetBytes: 12 * 1024 * 1024,
+    allowedMime: ["image/webp", "image/png", "image/jpeg"],
+    defaultExt: "jpg",
+  },
   partner: {
     maxBytes: 5 * 1024 * 1024, // 5 MB hard limit
     budgetBytes: 5 * 1024 * 1024,
@@ -25,6 +32,8 @@ export const LIMITS = {
   },
 } as const;
 
+export type MediaEntity = "work" | "partner" | "highlight";
+
 function formatByteLimit(bytes: number): string {
   if (bytes >= 1024 * 1024) {
     const mb = bytes / (1024 * 1024);
@@ -34,7 +43,7 @@ function formatByteLimit(bytes: number): string {
 }
 
 export function validateUpload(
-  entityType: "work" | "partner",
+  entityType: MediaEntity,
   contentType: string,
   size: number
 ): { valid: boolean; error?: string; warning?: string } {
@@ -44,6 +53,9 @@ export function validateUpload(
   }
 
   const normalizedMime = contentType.toLowerCase().split(";")[0].trim();
+  if (normalizedMime === "image/heic" || normalizedMime === "image/heif") {
+    return { valid: false, error: "HEIC photos cannot be shown on the web. Export the photo as JPEG (on an iPhone, choose Most Compatible) and upload that." };
+  }
   if (!config.allowedMime.includes(normalizedMime as never)) {
     return {
       valid: false,
@@ -67,7 +79,7 @@ export function validateUpload(
 }
 
 export function getStoragePath(
-  entityType: "work" | "partner",
+  entityType: MediaEntity,
   entityId: string,
   contentType: string
 ): string {
@@ -81,7 +93,7 @@ export function getStoragePath(
   else if (mime.includes("icon")) ext = "ico";
   else if (mime.includes("bmp")) ext = "bmp";
 
-  const folder = entityType === "work" ? "work" : "partners";
+  const folder = entityType === "work" ? "work" : entityType === "highlight" ? "highlights" : "partners";
   return `${folder}/${entityId}.${ext}`;
 }
 

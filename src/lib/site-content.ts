@@ -3,6 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { formatPrice } from "@/lib/control-room/price";
 import { naira } from "@/lib/control-room/format";
 import type { PriceDisplay } from "@/lib/control-room/types";
+import type { HighlightPhoto } from "@/types/content";
 import type { SceneId } from "@/types/scene";
 import { defaultSiteContent, type SiteContent } from "@/types/site-content";
 
@@ -25,7 +26,7 @@ export async function getSiteContent(): Promise<SiteContent> {
       auth: { persistSession: false },
     });
 
-    const [servicesRes, packagesRes, costsRes, workRes, partnersRes, settingsRes] =
+    const [servicesRes, packagesRes, costsRes, workRes, partnersRes, settingsRes, highlightsRes] =
       await Promise.all([
         supabase
           .from("services")
@@ -56,6 +57,11 @@ export async function getSiteContent(): Promise<SiteContent> {
           .select("whatsapp_number")
           .eq("id", true)
           .maybeSingle(),
+        supabase
+          .from("highlight_items")
+          .select("*")
+          .eq("published", true)
+          .order("position", { ascending: true }),
       ]);
 
     // Services
@@ -135,6 +141,19 @@ export async function getSiteContent(): Promise<SiteContent> {
       });
     }
 
+    // Highlights. A missing table (the migration has not run yet) or a failed query leaves this empty, which keeps the section off the page.
+    const highlights: HighlightPhoto[] = (highlightsRes?.data ?? [])
+      .filter((row) => row.image_path && Number(row.width) > 0 && Number(row.height) > 0)
+      .map((row) => ({
+        id: String(row.id),
+        kind: row.kind === "chat" ? "chat" : "photo",
+        imagePath: String(row.image_path),
+        w: Number(row.width),
+        h: Number(row.height),
+        caption: String(row.caption || ""),
+        alt: String(row.alt || ""),
+      }));
+
     // WhatsApp Number
     let whatsappNumber = defaultSiteContent.whatsappNumber;
     if (settingsRes.data?.whatsapp_number) {
@@ -152,6 +171,7 @@ export async function getSiteContent(): Promise<SiteContent> {
       partnerTiles,
       partnerLogos,
       whatsappNumber,
+      highlights,
     };
   } catch (err) {
     console.warn("[site-content] Falling back to static data:", err);

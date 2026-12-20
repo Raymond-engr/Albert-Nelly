@@ -120,6 +120,11 @@ export type WorkItem = {
   id: string; category: "Design" | "Development"; title: string; challenge: string; result: string; published: boolean;
   imagePath?: string | null;
 };
+/** A photo (someone in the Albert Nelly hoodie) or a screenshot of a WhatsApp chat from a finished deal. */
+export type HighlightItem = {
+  id: string; kind: "photo" | "chat"; imagePath: string; width: number; height: number;
+  caption: string; /** Empty means the site writes a default description. */ alt: string; published: boolean;
+};
 export type Partner = {
   id: string; name: string; category: string; note: string; link: string; status: "active" | "pending"; published: boolean;
   logoPath?: string | null;
@@ -142,6 +147,7 @@ export type Db = {
   packages: PackageTier[];
   runningCosts: RunningCost[];
   work: WorkItem[];
+  highlights: HighlightItem[];
   partners: Partner[];
   referrers: Referrer[];
   templates: MessageTemplate[];

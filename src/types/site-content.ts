@@ -3,7 +3,7 @@ import { packages as staticPackages, runningCosts as staticRunningCosts } from "
 import { work as staticWork } from "@/data/work";
 import { partnerTiles as staticPartnerTiles } from "@/data/referral";
 import { site } from "@/data/site";
-import type { Service, SchoolPackage, WorkItem } from "@/types/content";
+import type { HighlightPhoto, Service, SchoolPackage, WorkItem } from "@/types/content";
 
 export type SiteContent = {
   services: Service[];
@@ -13,6 +13,8 @@ export type SiteContent = {
   partnerTiles: string[];
   partnerLogos?: Record<string, string>;
   whatsappNumber: string;
+  /** Published Highlights, in thread order. Empty or missing keeps the Highlights section off the page. */
+  highlights?: HighlightPhoto[];
 };
 
 export const defaultSiteContent: SiteContent = {
@@ -22,4 +24,5 @@ export const defaultSiteContent: SiteContent = {
   work: staticWork,
   partnerTiles: staticPartnerTiles,
   whatsappNumber: site.whatsappNumber,
+  highlights: [],
 };
