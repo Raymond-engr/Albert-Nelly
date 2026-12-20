@@ -5,7 +5,7 @@ export const site = {
   name: "Albert Nelly",
   whatsappNumber: digits,
   whatsappDisplay: `+${digits}`,
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@albertnelly.com",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "info@albertnellydigital.com",
   social: process.env.NEXT_PUBLIC_SOCIAL_HANDLE ?? "@albertnelly",
   nav: [
     { href: "#services", label: "Services" },
