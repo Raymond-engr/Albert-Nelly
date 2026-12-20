@@ -25,6 +25,8 @@ export const copy = {
   schools: {
     title: "School packages.",
     lead: "Compare the three side by side. Running costs are below, so nothing surprises you later.",
+    // Main no longer shows the running costs table; variants two and three still use `lead` and `costsTitle`.
+    mainLead: "Compare the three side by side. Prices are in naira, and we’re happy to talk any of them through.",
     costsTitle: "Yearly running costs",
     more: "See all features",
     cta: "Talk about this package",
@@ -77,6 +79,16 @@ export const copy = {
     cta: "Partner with us",
     tileNote: "Trusted partner working with Albert Nelly.",
     tileLink: "Visit site",
+  },
+  notFound: {
+    code: "404",
+    title: "That page isn’t here.",
+    lead: "The link may be broken or the page may have moved. Go back home, or tell us what you were looking for and we’ll point you to it.",
+    home: "Back to home",
+    whatsapp: "Message us on WhatsApp",
+    whatsappMessage: "Hello Albert Nelly, I landed on a page that doesn’t exist on your website. Can you help me find what I was looking for?",
+    talk: "Start a conversation",
+    brushAlt: "",
   },
   join: { title: "Tell us what you’re building.", lead: "A short form, then a WhatsApp chat with the team.", cta: "Let’s talk" },
 } as const;

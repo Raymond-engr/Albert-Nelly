@@ -5,7 +5,6 @@ import { SceneSection } from "@/components/shared/SceneSection";
 import { copy } from "@/data/copy";
 import { AI_FEATURE } from "@/data/packages";
 import { useSiteContent } from "@/providers/SiteContentProvider";
-import RunningCosts from "./RunningCosts";
 import s from "./Schools.module.css";
 
 const Feature = ({ text }: { text: string }) =>
@@ -16,12 +15,12 @@ const Feature = ({ text }: { text: string }) =>
   );
 
 export default function Schools() {
-  const { packages, runningCosts } = useSiteContent();
+  const { packages } = useSiteContent();
   return (
     <SceneSection scene="sch" id="schools" className="section">
       <div className="wrap">
         <h2>{copy.schools.title}</h2>
-        <p>{copy.schools.lead}</p>
+        <p>{copy.schools.mainLead}</p>
         <div className={s.grid}>
           {packages.map((p) => (
             <article key={p.name} className={`card ${s.pkg} ${p.featured ? s.featured : ""}`}>
@@ -40,7 +39,6 @@ export default function Schools() {
             </article>
           ))}
         </div>
-        <RunningCosts title={copy.schools.costsTitle} rows={runningCosts} />
       </div>
     </SceneSection>
   );

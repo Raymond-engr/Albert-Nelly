@@ -20,3 +20,13 @@ One line per patch: `date | patch | slots | source | deps added`.
 
 2026-11-23 | 0011-theme-and-motion-env | root layout, globals, Stage (main) | new: src/lib/theme.ts, NEXT_PUBLIC_THEME; NEXT_PUBLIC_MOTION_MODE now also pins in production | none
 
+
+2026-12-20 | 0001-seo-root-page | root page (/) metadata, JSON-LD, robots, sitemap | new: src/lib/seo.ts, src/app/robots.ts, src/app/sitemap.ts, public/og-image.png (placeholder) | none
+
+2026-12-20 | 0002-global-not-found-page | global 404 (src/app/not-found.tsx) | copy.notFound added to src/data/copy.ts; reuses ShowroomProviders, RegistrationPanel, OpenButton, buttonClass | none
+
+2026-12-20 | 0003-privacy-policy-page | /privacy-policy (moved from /privacy), footer link | new: src/data/legal.ts; /privacy 308-redirects to /privacy-policy in next.config.ts | none
+
+2026-12-20 | 0004-remove-running-costs-from-main | Schools (main) | removed src/components/showroom/RunningCosts.tsx; added copy.schools.mainLead; control room + data/packages.ts running costs untouched | none
+
+2026-12-20 | 0005-main-work-above-schools | page order, Nav (main), Work scene | new: optional `sectionOrder` prop on Showroom, `mainSectionOrder` in slots.ts, `site.mainNav`; Work scene sch -> shp (dim) | none

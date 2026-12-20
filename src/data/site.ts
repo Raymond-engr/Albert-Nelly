@@ -14,4 +14,12 @@ export const site = {
     { href: "#referral", label: "Referral" },
     { href: "#partners", label: "Partners" },
   ],
+  // Main page only: same links in the order the sections appear (Work comes before Schools). Variants keep `nav`.
+  mainNav: [
+    { href: "#services", label: "Services" },
+    { href: "#work", label: "Work" },
+    { href: "#schools", label: "Schools" },
+    { href: "#referral", label: "Referral" },
+    { href: "#partners", label: "Partners" },
+  ],
 } as const;
