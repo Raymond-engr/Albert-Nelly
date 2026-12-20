@@ -8,16 +8,21 @@ import { useSiteContent } from "@/providers/SiteContentProvider";
 import { useMotionMode } from "@/hooks/useMotionMode";
 import s from "./Work.module.css";
 import { DesignCard, DevCard } from "./WorkFrames";
+import { HScroller } from "./HScroller";
+import { WP_EVENT } from "./scenes";
 import { Gallery } from "./WorkGallery";
 
 type Tab = "Design" | "Development" | "Painting" | "Photography";
 const tabs: Tab[] = ["Design", "Development", "Painting", "Photography"];
 // Each placeholder card gets its own colour.
 const hueOf = (i: number) => (i * 70 + 150) % 360;
+/** Tells the Stage how far the row has scrolled, so the dimmed 3D object behind can turn a little with it. */
+const announce = (p: number) => window.dispatchEvent(new CustomEvent(WP_EVENT, { detail: p }));
 
 /**
  * Selected work: four tabs. Design and Development are cards from the site content (the control room, with data/work.ts as the fallback),
  * Paintings and Photography are a gallery from data/gallery.ts (see WorkGallery.tsx for how a piece is shown).
+ * Every tab is a row that scrolls sideways once the cards no longer fit (see HScroller.tsx).
  */
 export default function Work() {
   const [tab, setTab] = useState<Tab>("Design");
@@ -41,17 +46,17 @@ export default function Work() {
           {tabs.map((t) => <button key={t} type="button" aria-pressed={tab === t} onClick={(e) => pick(t, e.currentTarget)}>{ui.tabs[t]}</button>)}
         </div>
         {tab === "Design" && (
-          <div className={s.grid}>
+          <HScroller key={tab} label={`${ui.tabs[tab]} ${ui.rowLabel}`} mode={mode} onProgress={announce}>
             {work.filter((w) => w.category === "Design").map((w, i) => <DesignCard key={w.title} item={w} hue={hueOf(i)} mode={mode} />)}
-          </div>
+          </HScroller>
         )}
         {tab === "Development" && (
-          <div className={s.grid}>
+          <HScroller key={tab} label={`${ui.tabs[tab]} ${ui.rowLabel}`} mode={mode} onProgress={announce}>
             {work.filter((w) => w.category === "Development").map((w, i) => <DevCard key={w.title} item={w} hue={hueOf(i + 3)} mode={mode} />)}
-          </div>
+          </HScroller>
         )}
         {(tab === "Painting" || tab === "Photography") && (
-          <Gallery key={tab} category={tab} items={gallery.filter((g) => g.category === tab)} mode={mode} />
+          <Gallery key={tab} category={tab} items={gallery.filter((g) => g.category === tab)} mode={mode} onProgress={announce} />
         )}
       </div>
     </SceneSection>
