@@ -16,7 +16,7 @@ import { Avatar, Badge, btn, Card, CardHeader, PageHeader } from "../ui/kit";
 
 const AREA_LABEL: Record<Area, string> = {
   overview: "Overview", leads: "Leads", deals: "Deals", services: "Services and pricing", packages: "School packages", work: "Selected work",
-  partners: "Partners", referrers: "Referrers", campaigns: "Campaigns", birthdays: "Birthdays", team: "Team and permissions", settings: "Settings", activity: "Activity log",
+  highlights: "Highlights", partners: "Partners", referrers: "Referrers", campaigns: "Campaigns", birthdays: "Birthdays", team: "Team and permissions", settings: "Settings", activity: "Activity log",
 };
 const ACCESS: Record<Access, { label: string; icon: "edit" | "search" | "x" }> = { edit: { label: "Can edit", icon: "edit" }, view: { label: "Can view", icon: "search" }, none: { label: "No access", icon: "x" } };
 

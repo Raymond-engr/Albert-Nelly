@@ -157,6 +157,7 @@ export function seedDb(): Db {
       featured: !!p.featured, features: [...p.features], more: [...p.more],
     })),
     runningCosts: runningCosts.map((c, i) => ({ id: `cost_${i + 1}`, item: c.item, amount: COSTS[i] ?? 0 })),
+    highlights: [],
     work: work.map((w, i) => ({ id: `work_${i + 1}`, category: w.category, title: w.title, challenge: w.challenge, result: w.result, published: true })),
     partners: [
       { id: "par_1", name: "Lekki Lens Studio", category: "Photography", note: "Event and portrait photography.", link: "https://example.com/lekki-lens", status: "active", published: true },

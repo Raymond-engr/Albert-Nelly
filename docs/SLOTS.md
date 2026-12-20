@@ -45,3 +45,5 @@ Selection lives in `src/lib/motion.ts`: reduced motion, data saver, a slow conne
 ## Theme
 
 `NEXT_PUBLIC_THEME` (empty = dark, `light`, `dynamic` = follows the device) is applied as `<html data-theme>`; the tokens in `globals.css` and Tailwind's `dark:` variant both follow it. A part that picks colours in code (3D materials, canvas drawing) calls `isDarkTheme()` from `src/lib/theme.ts` and never `matchMedia("(prefers-color-scheme: dark)")`.
+
+**Main only: Highlights.** It is not a slot. Main's `Join` slot is `JoinAndHighlights.tsx`, which renders `Join` and then `Highlights` (`id="highlights"`, `scene="bub"` with `dim`). `Highlights` renders nothing until the site content has a published highlight, and the variants never see it. To swap `Join` from a variant, change the `Join` import in `JoinAndHighlights.tsx`.

@@ -12,6 +12,7 @@ export const initialDb: Db = {
   packages: [],
   runningCosts: [],
   work: [],
+  highlights: [],
   partners: [],
   referrers: [],
   templates: [],

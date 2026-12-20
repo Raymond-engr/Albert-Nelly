@@ -8,7 +8,7 @@ import Schools from "./Schools";
 import Work from "./Work";
 import Referral from "./Referral";
 import Partners from "./Partners";
-import Join from "./Join";
+import Join from "./JoinAndHighlights"; // Join, then Highlights (hidden until the control room has one). The Join section itself is in Join.tsx
 import Footer from "./Footer";
 import WhatsAppFab from "./WhatsAppFab";
 import RegistrationPanel from "./RegistrationPanel";

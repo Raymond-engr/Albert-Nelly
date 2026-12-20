@@ -94,5 +94,22 @@ export const copy = {
     talk: "Start a conversation",
     brushAlt: "",
   },
+  // Main only. The section shows when the control room has at least one published highlight (see Highlights.tsx).
+  highlights: {
+    title: "Highlights.",
+    lead: "Partners and the team in the Albert Nelly hoodie, and a few chats that ended in a deal.",
+    cta: "Talk to us",
+    ui: {
+      rowLabel: "Highlights",
+      open: "Open picture",
+      close: "Close",
+      prev: "Previous picture",
+      next: "Next picture",
+      chatTag: "Deal chat",
+      viewer: "Highlight",
+      altPhoto: "Person wearing the Albert Nelly hoodie",
+      altChat: "WhatsApp chat with a client about a finished project",
+    },
+  },
   join: { title: "Tell us what you’re building.", lead: "A short form, then a WhatsApp chat with the team.", cta: "Let’s talk" },
 } as const;

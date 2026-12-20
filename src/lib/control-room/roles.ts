@@ -5,7 +5,7 @@ import type { IconName, Role } from "./types";
  * table (see docs/CONTROL_ROOM_HANDOVER.md, section "Roles").
  */
 export type Area =
-  | "overview" | "leads" | "deals" | "services" | "packages" | "work" | "partners" | "referrers"
+  | "overview" | "leads" | "deals" | "services" | "packages" | "work" | "highlights" | "partners" | "referrers"
   | "campaigns" | "birthdays" | "team" | "settings" | "activity";
 export type Access = "none" | "view" | "edit";
 
@@ -25,6 +25,7 @@ export const PERMS: Record<Area, Record<Role, Access>> = {
   services: row("edit", "edit", "view", "view"),
   packages: row("edit", "edit", "view", "view"),
   work: row("edit", "none", "view", "edit"),
+  highlights: row("edit", "none", "view", "edit"),
   partners: row("edit", "none", "view", "edit"),
   referrers: row("edit", "edit", "view", "none"),
   campaigns: row("edit", "none", "view", "edit"),
@@ -53,6 +54,7 @@ export const NAV: NavItem[] = [
   { area: "services", label: "Services and pricing", href: `${B}/services`, icon: "tag", group: "Site" },
   { area: "packages", label: "School packages", href: `${B}/packages`, icon: "cap", group: "Site" },
   { area: "work", label: "Selected work", href: `${B}/work`, icon: "image", group: "Site" },
+  { area: "highlights", label: "Highlights", href: `${B}/highlights`, icon: "image", group: "Site" },
   { area: "partners", label: "Partners", href: `${B}/partners`, icon: "link", group: "Site" },
   { area: "campaigns", label: "Campaigns", href: `${B}/campaigns`, icon: "mail", group: "Messages" },
   { area: "birthdays", label: "Birthdays", href: `${B}/birthdays`, icon: "cake", group: "Messages" },
@@ -62,7 +64,7 @@ export const NAV: NavItem[] = [
 ];
 
 const SEGMENT: Record<string, Area> = {
-  "": "overview", leads: "leads", deals: "deals", services: "services", packages: "packages", work: "work", partners: "partners",
+  "": "overview", leads: "leads", deals: "deals", services: "services", packages: "packages", work: "work", highlights: "highlights", partners: "partners",
   referrers: "referrers", campaigns: "campaigns", birthdays: "birthdays", team: "team", settings: "settings", activity: "activity",
 };
 export function areaForPath(path: string): Area {

@@ -32,6 +32,8 @@ const nextConfig: NextConfig = {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },
   images: {
+    // Highlights shows photos at 90 and the full-size viewer at 100 (Next only serves qualities listed here; the default is 75).
+    qualities: [75, 90, 100],
     remotePatterns: [
       {
         protocol: "https",

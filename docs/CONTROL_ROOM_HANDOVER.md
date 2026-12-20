@@ -125,7 +125,7 @@ Every `TODO(integration)` comment in the code points at this table. Search for i
 | Deals | edit | edit | edit | none |
 | Payments (received, remaining, commission) | edit | edit | none | none |
 | Services, Packages | edit | edit | view | view |
-| Selected work, Partners | edit | none | view | edit |
+| Selected work, Highlights, Partners | edit | none | view | edit |
 | Referrers | edit | edit | view | none |
 | Campaigns, Birthdays | edit | none | view | edit |
 | Team, Settings | edit | none | none | none |
@@ -514,7 +514,7 @@ create policy "deals write" on public.deals for all to authenticated
 | `payments` | owner, finance | insert: owner, finance. Update and delete: nobody (trigger) |
 | `referrers` | owner, finance, sales | owner, finance |
 | `services`, `packages`, `running_costs` | all staff; also `anon` for `services` where `published` and for `packages`, `running_costs` | owner, finance |
-| `work_items`, `partners` | all staff; also `anon` where `published` | owner, content |
+| `work_items`, `highlight_items`, `partners` | all staff; also `anon` where `published` | owner, content |
 | `campaigns`, `campaign_recipients`, `birthday_sends` | owner, sales, content | owner, content |
 | `message_templates` | owner, content (read); public site reads through the server | owner |
 | `settings` | owner; the public site reads `whatsapp_number` through the server | owner |
@@ -542,7 +542,7 @@ Goal: every screen shows database rows, with the fewest code changes.
 
 1. `const { supabase, staff } = await requireStaff("overview")`.
 2. Run the queries below in parallel and build the same object as the prototype's `Db` type (`src/lib/control-room/types.ts`). Return empty arrays for collections the role cannot read:
-   - leads, deals, referrers, services, packages, running_costs, work_items, partners, campaigns, staff, activity_log (newest 200), message_templates, settings.
+   - leads, deals, referrers, services, packages, running_costs, work_items, highlight_items (Highlights; see Appendix A), partners, campaigns, staff, activity_log (newest 200), message_templates, settings.
    - payments: only for owner and finance.
 3. Remove fields a role may not see (table in 8.2).
 4. Return `{ ok: true, data: Db }`.
@@ -826,3 +826,26 @@ Welcome (for "keep me updated"), Birthday (greeting, a "10% off, reply on WhatsA
 | `0015-hardening` | Phase 9 items that are code (headers, rate limits, logging). |
 
 Each patch description lists: new dependencies, new environment variables, anything to run after applying (migrations, seed scripts), and the acceptance checks from this file. Build every new patch against the branch the team ships from (see 1.1) and run `git apply --check` on a clean checkout of it before handing it over.
+
+## Appendix A: Highlights (added December 2026)
+
+Highlights are photos of partners and the team in the Albert Nelly hoodie, and screenshots of WhatsApp chats from finished deals. They hang on a thread in the root page's Highlights section, between "Tell us what you're building" (Join) and the footer. **The section does not render until at least one highlight is published**, so applying the code changes nothing on the site until the first upload.
+
+**Run this once per environment, before using the new screen.** The migration `supabase/migrations/20261221090000_create_highlights.sql` creates `highlight_items`, its RLS policies and grants, raises the `site-media` bucket limit from 5 MB to 15 MB, and lets `owner` and `content` write to the `highlights/` folder. Two ways to run it:
+
+1. Supabase dashboard, SQL Editor: paste the file and run it.
+2. CLI: `supabase link --project-ref <ref>` once, then `supabase db push`.
+
+The snapshot and the public loader tolerate the table being missing (Highlights stay empty, nothing else breaks), so the order of deploy and migration is not critical.
+
+| Piece | Where |
+| --- | --- |
+| Table | `highlight_items`: `position`, `kind` (`photo` or `chat`), `image_path`, `width`, `height` (real pixels, read in the browser), `caption`, `alt` (both optional, empty by default), `published` |
+| Images | `site-media/highlights/<id>.<jpg|png|webp>`, up to 12 MB each (the app limit; HEIC is refused with a message). The browser uploads straight to a signed URL, a replaced image gets a new path, and the old file is removed once the row points at the new one |
+| Endpoints | `POST /api/control-room/highlights`, `PATCH` and `DELETE /api/control-room/highlights/[id]` (`PATCH` with `{ "move": "earlier" or "later" }` renumbers the thread), and `POST /api/control-room/uploads` with `entityType: "highlight"` |
+| Role | Area `highlights`, same row as Selected work: owner and content edit, sales view, finance none |
+| Screen | Control Room, Site, Highlights (`HighlightsScreen.tsx`): add, replace image, caption, optional description for screen readers, show or hide, move earlier or later, delete |
+| Public site | `getSiteContent()` returns `highlights` (published, in thread order). `Highlights.tsx` renders them; with no description set it writes one ("Person wearing the Albert Nelly hoodie", or "WhatsApp chat with a client about a finished project") |
+| Image quality | Next's image optimiser: quality 90 on the thread and 100 in the full-size viewer (`images.qualities` in `next.config.ts`), lazy loading by default |
+
+Chat screenshots often show phone numbers and names. Blur them before uploading; nothing in the app does it.
