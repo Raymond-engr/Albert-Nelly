@@ -146,8 +146,9 @@ export default function PhoneGL({ className, mode, active, hostRef, screenRef, o
       scr.style.transform = "";
       geos.forEach((g) => g.dispose());
       mat.dispose();
+      // No forceContextLoss() here. In development React mounts this effect twice on the same canvas,
+      // and a force-lost context cannot be reused: the phone body would vanish behind a blank white box.
       renderer.dispose();
-      renderer.forceContextLoss();
       if (told.current) onState(false);
       told.current = false;
     };
