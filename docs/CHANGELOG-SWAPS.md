@@ -34,3 +34,5 @@ One line per patch: `date | patch | slots | source | deps added`.
 2026-12-20 | 0012-web-mobile-app-development-and-selected-works | copy (data/copy.ts, data/services.ts, control-room demo data), heading "Selected works." | new: supabase/migrations/20261220090000_rename_web_mobile_app_development.sql | none
 
 2026-12-20 | 0013-services-four-items-fixed-order | Services (main) | needs 0012; order fixed in code: Web and Mobile App Development, UI/UX Design, Graphics Design, Art and Painting; School Websites no longer listed in What we do | none
+
+2026-12-20 | 0014-stage-veil-and-services-3d | Stage (main), SceneSection, StageGL | new: src/lib/gltf.ts (one shared GLTFLoader for Stage and Services), ServicesGL.tsx, serviceArt.ts (Art and Painting easel); SceneSection gets optional `veil`; Shared gets `veil`; needs 0013; no visible change until 0015 | none

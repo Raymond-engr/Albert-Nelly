@@ -3,12 +3,12 @@
 import { useEffect, useRef, type RefObject } from "react";
 // three@0.128 on purpose: it is the exact version the approved HTML prototype rendered with, so the scenes look identical.
 import * as THREE from "three-r128";
+import { loadGLTFLoader, type GLTFLoaderLike } from "@/lib/gltf";
 import { reportFps } from "@/lib/motion";
 import { isDarkTheme } from "@/lib/theme";
 import type { SceneId } from "@/types/scene";
 import { glbUrl, SCENE_ORDER, type Shared } from "./scenes";
 
-type Loader = { load: (url: string, ok: (g: { scene: THREE.Group }) => void, progress?: undefined, fail?: (e: unknown) => void) => void };
 type Item = { root: THREE.Object3D; mats: THREE.Material[]; strokes: THREE.Mesh[]; hv: number };
 
 // The first scene's brushstroke writes AD. Same vertex-colour metal material and the same stroke and trace widths as the original squiggle.
@@ -85,17 +85,11 @@ export default function StageGL({ shared, lite, still, onReady }: { shared: RefO
 
     const items = new Map<SceneId, Item>();
     const flavour = new Map<SceneId, boolean>(); // which GLB set each scene came from (true = Light)
-    let dead = false, raf = 0, t0 = 0, ready = false, epoch = 0, loader: Loader | null = null;
+    let dead = false, raf = 0, t0 = 0, ready = false, epoch = 0, loader: GLTFLoaderLike | null = null;
     let fa = 0, fn = 0, warm = 2; // frame-rate window for the adaptive engine
 
-    // r128's module loader imports a different "three". Its classic build attaches to a global THREE, so give it one.
-    const init = (async () => {
-      const g = globalThis as unknown as { THREE?: Record<string, unknown> };
-      g.THREE = { ...THREE };
-      await import("three-r128/examples/js/loaders/GLTFLoader.js");
-      const Ctor = (g.THREE as unknown as { GLTFLoader: new () => Loader }).GLTFLoader;
-      loader = new Ctor();
-    })();
+    // The classic GLTFLoader is set up once for the whole page (src/lib/gltf.ts), because the What we do row uses it too.
+    const init = loadGLTFLoader().then((Ctor) => { loader = new Ctor(); });
 
     const prepare = (root: THREE.Group, id: SceneId): Item => {
       const it: Item = { root, mats: [], strokes: [], hv: 0 };
@@ -161,7 +155,7 @@ export default function StageGL({ shared, lite, still, onReady }: { shared: RefO
       raf = requestAnimationFrame(loop);
       const sh = shared.current;
       const still = stillRef.current;
-      if (document.hidden || sh.dim) { fa = 0; fn = 0; return; } // Selected Work: the backdrop is still and the render loop rests
+      if (document.hidden || sh.dim || sh.veil > 0.98) { fa = 0; fn = 0; return; } // Selected Work: the backdrop is still and the render loop rests. What we do: the row has its own 3D and veils this one
       const cv = items.get("cv");
       if (cv && !t0) t0 = t;
       if (cv && t0) {
