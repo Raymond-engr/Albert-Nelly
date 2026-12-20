@@ -30,3 +30,13 @@ One line per patch: `date | patch | slots | source | deps added`.
 2026-12-20 | 0004-remove-running-costs-from-main | Schools (main) | removed src/components/showroom/RunningCosts.tsx; added copy.schools.mainLead; control room + data/packages.ts running costs untouched | none
 
 2026-12-20 | 0005-main-work-above-schools | page order, Nav (main), Work scene | new: optional `sectionOrder` prop on Showroom, `mainSectionOrder` in slots.ts, `site.mainNav`; Work scene sch -> shp (dim) | none
+
+2026-12-20 | 0012-web-mobile-app-development-and-selected-works | copy (data/copy.ts, data/services.ts, control-room demo data), heading "Selected works." | new: supabase/migrations/20261220090000_rename_web_mobile_app_development.sql | none
+
+2026-12-20 | 0013-services-four-items-fixed-order | Services (main) | needs 0012; order fixed in code: Web and Mobile App Development, UI/UX Design, Graphics Design, Art and Painting; School Websites no longer listed in What we do | none
+
+2026-12-20 | 0014-stage-veil-and-services-3d | Stage (main), SceneSection, StageGL | new: src/lib/gltf.ts (one shared GLTFLoader for Stage and Services), ServicesGL.tsx, serviceArt.ts (Art and Painting easel); SceneSection gets optional `veil`; Shared gets `veil`; needs 0013; no visible change until 0015 | none
+
+2026-12-20 | 0015-services-row-assemble-scatter | Services (main) + Services.module.css | needs 0014; four cards in one row (2x2 tablet, stacked phone); each card's 3D assembles and scatters with scroll; the Stage veils its fixed object while the row is on screen | none
+
+2026-12-20 | 0016-services-art-ad-lettering | serviceArt.ts (Art and Painting easel) | needs 0015; the canvas now shows "AD" in a green brushstroke instead of a wave | none

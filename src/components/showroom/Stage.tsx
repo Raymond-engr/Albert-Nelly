@@ -22,8 +22,11 @@ function target(): { w: Record<string, number>; active: string } {
   const secs = [...document.querySelectorAll<HTMLElement>("[data-scene]")];
   const scenes = secs.map((e) => e.dataset.scene ?? "cv");
   const paths = secs.map((e, i) => (e.dataset.scenePath ?? scenes[i]).split(" "));
+  const veils = secs.map((e) => e.hasAttribute("data-scene-veil"));
   // A scene change plays out across the section that introduces it, then holds until a different scene begins.
-  const ends = secs.map((_, i) => scenes.slice(i + 1).find((x) => x !== scenes[i]) ?? paths[i][paths[i].length - 1]);
+  // A veil section (What we do) hides the fixed object while it is on screen, so the change happens under the veil:
+  // the section before it holds its scene to the end, and the veil section itself holds the scene it names.
+  const ends = secs.map((_, i) => (veils[i] || veils[i + 1] ? scenes[i] : scenes.slice(i + 1).find((x) => x !== scenes[i]) ?? paths[i][paths[i].length - 1]));
   const mid = innerHeight * 0.5;
   let out: Record<string, number> = { cv: 1 };
   let active = "cv";
@@ -40,6 +43,14 @@ function target(): { w: Record<string, number>; active: string } {
     active = scenes[i];
   });
   return { w: out, active };
+}
+
+/** 0 to 1: how much a veil section (data-scene-veil) is covering the fixed object. It fades in as the section's top climbs past 92% to 58% of the screen, and out as its bottom leaves 60% to 20%. */
+function veilAmount(): number {
+  const el = document.querySelector<HTMLElement>("[data-scene-veil]");
+  if (!el) return 0;
+  const r = el.getBoundingClientRect();
+  return Math.min(clamp((innerHeight * 0.92 - r.top) / (innerHeight * 0.34)), clamp((r.bottom - innerHeight * 0.2) / (innerHeight * 0.4)));
 }
 
 /** While the hero's slides are mid-screen the Hero names the scene (data-stage-scene) and the slide number (data-stage-slide). */
@@ -116,6 +127,8 @@ export default function Stage() {
       sh.py += (ty - sh.py) * 0.08;
       sh.fl += ((full ? 1 : 0) - sh.fl) * 0.05; // idle float eases in and out with the mode
       sh.dim = live.current.dim;
+      sh.veil = veilAmount();
+      wrap.current?.style.setProperty("--veil", sh.veil.toFixed(3));
 
       const o = [0, 0, 0, 0, 0];
       SCENE_ORDER.forEach((id) => { o[LAYER_OF[id]] += sh.w[id]; });

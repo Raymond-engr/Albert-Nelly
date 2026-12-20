@@ -59,7 +59,7 @@ const leads: Lead[] = [
   lead(1, 0, "hire", "Adaeze Okafor", "School Websites", "School package", "new", { context: "Smart School Portal", tags: ["school"] }),
   lead(2, 0, "hire", "Tunde Bakare", "UI/UX Design", "Service card", "new", { context: "UI/UX Design" }),
   lead(3, 1, "refer", "Ngozi Eze", null, "Referral section", "new"),
-  lead(4, 1, "hire", "Ibrahim Musa", "Web and Mobile Development", "Service card", "contacted", { context: "Web and Mobile Development", ownerId: "staff_sales", notes: "Wants a delivery app. Asked for a call on Thursday." }),
+  lead(4, 1, "hire", "Ibrahim Musa", "Web and Mobile App Development", "Service card", "contacted", { context: "Web and Mobile App Development", ownerId: "staff_sales", notes: "Wants a delivery app. Asked for a call on Thursday." }),
   lead(5, 2, "partner", "Funke Adeyemi", null, "Partners section", "new", { business: "Lekki Lens Studio", category: "Photography" }),
   lead(6, 3, "update", "Chinedu Obi", null, "Join section", "new", birthday(3)),
   lead(7, 4, "hire", "Aisha Bello", "Graphics Design", "Hero button", "contacted", { ownerId: "staff_sales", tags: ["brand kit"] }),
@@ -67,7 +67,7 @@ const leads: Lead[] = [
   lead(9, 8, "hire", "Kemi Ojo", "Art and Painting", "Service card", "deal", { context: "Art and Painting", dealId: "deal_2", ownerId: "staff_sales" }),
   lead(10, 10, "partner", "Segun Balogun", null, "Partners section", "contacted", { business: "Balogun Prints", category: "Flyer design" }),
   lead(11, 12, "update", "Bisi Ogunleye", null, "Floating button", "archived", birthday(9)),
-  lead(12, 15, "hire", "Uche Anya", "Web and Mobile Development", "Floating button", "deal", { dealId: "deal_3", ownerId: "staff_sales", tags: ["app"] }),
+  lead(12, 15, "hire", "Uche Anya", "Web and Mobile App Development", "Floating button", "deal", { dealId: "deal_3", ownerId: "staff_sales", tags: ["app"] }),
   lead(13, 18, "refer", "Hauwa Sani", null, "Referral section", "contacted"),
   lead(14, 22, "update", "Dayo Coker", null, "Join section", "new", birthday(21)),
 ];
@@ -79,7 +79,7 @@ const deal = (n: number, title: string, client: string, service: string, stage: 
 const deals: Deal[] = [
   deal(1, "Starter school website", "Bright Minds School", "School Websites", "progress", 420000, { leadId: "lead_8", referrerId: "ref_1", commissionRate: 10 }),
   deal(2, "Wedding portrait series", "Kemi Ojo", "Art and Painting", "deposit", 180000, { leadId: "lead_9" }),
-  deal(3, "Table booking app", "Uche Anya", "Web and Mobile Development", "quote", 1500000, { leadId: "lead_12", referrerId: "ref_2", commissionRate: 7 }),
+  deal(3, "Table booking app", "Uche Anya", "Web and Mobile App Development", "quote", 1500000, { leadId: "lead_12", referrerId: "ref_2", commissionRate: 7 }),
   deal(4, "Brand kit", "Ola Bakes", "Graphics Design", "conversation", 85000),
   deal(5, "Smart School Portal", "Greenfield Academy", "School Websites", "delivered", 2400000, { referrerId: "ref_1", commissionRate: 10, createdAt: day(75) }),
   deal(6, "Landing page", "Zenith Foods", "UI/UX Design", "closed", 350000, { createdAt: day(60) }),
