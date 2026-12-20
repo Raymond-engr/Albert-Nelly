@@ -22,3 +22,5 @@ One line per patch: `date | patch | slots | source | deps added`.
 
 
 2026-12-20 | 0001-seo-root-page | root page (/) metadata, JSON-LD, robots, sitemap | new: src/lib/seo.ts, src/app/robots.ts, src/app/sitemap.ts, public/og-image.png (placeholder) | none
+
+2026-12-20 | 0002-global-not-found-page | global 404 (src/app/not-found.tsx) | copy.notFound added to src/data/copy.ts; reuses ShowroomProviders, RegistrationPanel, OpenButton, buttonClass | none
