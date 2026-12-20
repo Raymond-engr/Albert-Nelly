@@ -20,3 +20,5 @@ One line per patch: `date | patch | slots | source | deps added`.
 
 2026-11-23 | 0011-theme-and-motion-env | root layout, globals, Stage (main) | new: src/lib/theme.ts, NEXT_PUBLIC_THEME; NEXT_PUBLIC_MOTION_MODE now also pins in production | none
 
+
+2026-12-20 | 0001-seo-root-page | root page (/) metadata, JSON-LD, robots, sitemap | new: src/lib/seo.ts, src/app/robots.ts, src/app/sitemap.ts, public/og-image.png (placeholder) | none
