@@ -21,7 +21,7 @@ export default function Nav() {
   }, []);
 
   useEffect(() => {
-    const sectionIds = site.nav.map((l) => l.href.replace(/^#/, ""));
+    const sectionIds = site.mainNav.map((l) => l.href.replace(/^#/, ""));
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -59,7 +59,7 @@ export default function Nav() {
       <nav data-inert-on-modal className={`${s.nav} ${solid ? s.solid : ""}`} aria-label="Main">
         <a className={s.logo} href="#top"><i />{site.name}</a>
         <div className={s.links}>
-          {site.nav.map((l) => (
+          {site.mainNav.map((l) => (
             <a
               key={l.href}
               href={l.href}
@@ -84,7 +84,7 @@ export default function Nav() {
             </button>
           </div>
           <nav aria-label="Sections">
-            {site.nav.map((l) => (
+            {site.mainNav.map((l) => (
               <a
                 key={l.href}
                 href={l.href}

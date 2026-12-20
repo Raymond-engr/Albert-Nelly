@@ -34,7 +34,7 @@ export default function Work() {
   };
 
   return (
-    <SceneSection scene="sch" dim id="work" className={`section ${mode === "still" ? s.still : ""}`}>
+    <SceneSection scene="shp" dim id="work" className={`section ${mode === "still" ? s.still : ""}`}>
       <div className="wrap">
         <h2>{copy.work.title}</h2>
         <div ref={row} className={s.tabs} role="group" aria-label="Project type">

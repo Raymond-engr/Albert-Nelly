@@ -28,3 +28,5 @@ One line per patch: `date | patch | slots | source | deps added`.
 2026-12-20 | 0003-privacy-policy-page | /privacy-policy (moved from /privacy), footer link | new: src/data/legal.ts; /privacy 308-redirects to /privacy-policy in next.config.ts | none
 
 2026-12-20 | 0004-remove-running-costs-from-main | Schools (main) | removed src/components/showroom/RunningCosts.tsx; added copy.schools.mainLead; control room + data/packages.ts running costs untouched | none
+
+2026-12-20 | 0005-main-work-above-schools | page order, Nav (main), Work scene | new: optional `sectionOrder` prop on Showroom, `mainSectionOrder` in slots.ts, `site.mainNav`; Work scene sch -> shp (dim) | none

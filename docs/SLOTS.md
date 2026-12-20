@@ -1,6 +1,6 @@
 # Slots: the map of swappable parts
 
-The Showroom is a list of **slots**. `src/components/showroom/Showroom.tsx` renders them in a fixed order from a `Slots` map (`src/types/slots.ts`). Main uses `mainSlots`; each variant exports its own map, which starts as a copy of main's. To swap a part, you change which component sits in the map.
+The Showroom is a list of **slots**. `src/components/showroom/Showroom.tsx` renders them from a `Slots` map (`src/types/slots.ts`). The sections under the Hero follow `DEFAULT_SECTION_ORDER`; main overrides it with `mainSectionOrder` in `slots.ts` (Work before Schools) through the optional `sectionOrder` prop. Main uses `mainSlots`; each variant exports its own map, which starts as a copy of main's. To swap a part, you change which component sits in the map.
 
 ## The slots
 
@@ -12,7 +12,7 @@ The Showroom is a list of **slots**. `src/components/showroom/Showroom.tsx` rend
 | `About` | `About.tsx` | server | `data/copy.ts` | `id="about"`; `scene="cv"` |
 | `Services` | `Services.tsx` | client | `data/services.ts` | `id="services"`; one card per service; each card switches the scene (hover and in view); price line may be absent |
 | `Schools` | `Schools.tsx` | client | `data/packages.ts` | `id="schools"`; `scene="sch"`; 3 packages; AI tooltip (main has no running costs table; variants two and three do) |
-| `Work` | `Work.tsx` | client | `data/work.ts`, `data/gallery.ts` | `id="work"`; `scene="sch"` **with `dim`**; Design, Development, Paintings and Photography tabs (the first two from `work`, the last two from `gallery`); must look good with 3 items per tab |
+| `Work` | `Work.tsx` | client | `data/work.ts`, `data/gallery.ts` | `id="work"`; `scene="shp"` **with `dim`** (main renders Work before Schools, so the calm backdrop is the shapes scene and the school cap arrives with Schools); Design, Development, Paintings and Photography tabs (the first two from `work`, the last two from `gallery`); must look good with 3 items per tab |
 | `Referral` | `Referral.tsx` | client | `data/referral.ts` | `id="referral"`; `scene="net"`; four steps; "Up to 10%" band; `OpenButton type="refer"` |
 | `Partners` | `Partners.tsx` | server | `data/referral.ts` | `id="partners"`; `scene="net"`; 5 to 10 logo tiles; `OpenButton type="partner"` |
 | `Join` | `Join.tsx` | server | `data/copy.ts`, `data/site.ts` | `id="join"`; `scene="bub"`; one Sunbeam `OpenButton` |

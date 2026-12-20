@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Showroom } from "@/components/showroom/Showroom";
-import { mainSlots } from "@/components/showroom/slots";
+import { mainSectionOrder, mainSlots } from "@/components/showroom/slots";
 import { site } from "@/data/site";
 import { getSiteContent } from "@/lib/site-content";
 import { SEO_BRAND, SEO_SITE_URL, isReal, orgProfile, publicFileUrl, seo } from "@/lib/seo";
@@ -109,7 +109,7 @@ export default async function Home() {
         // "<" is escaped so no value can close the tag early.
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <Showroom slots={mainSlots} content={content} />
+      <Showroom slots={mainSlots} content={content} sectionOrder={mainSectionOrder} />
     </>
   );
 }
