@@ -10,6 +10,7 @@ export function Showroom({ slots, content }: { slots: Slots; content?: SiteConte
   const { Nav, Stage, Hero, About, Services, Schools, Work, Referral, Partners, Join, Footer, WhatsAppFab, RegistrationPanel } = slots;
   return (
     <ShowroomProviders content={content}>
+      <a href="#top" className="skip-link">Skip to content</a>
       <Nav />
       <Stage />
       <main id="top" data-inert-on-modal className="relative z-[1]">

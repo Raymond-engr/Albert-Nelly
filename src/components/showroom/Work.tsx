@@ -31,14 +31,14 @@ export default function Work() {
             const imageUrl = getPublicMediaUrl(w.imagePath);
             return (
               <article key={w.title} className="card">
-                <div className={s.ph} aria-hidden="true">
+                <div className={imageUrl ? s.ph : `${s.ph} ${s.phEmpty}`} aria-hidden={imageUrl ? undefined : true}>
                   {imageUrl ? (
                     <Image
                       src={imageUrl}
                       alt={w.title}
-                      width={480}
-                      height={300}
-                      className="size-full rounded-lg object-cover"
+                      width={640}
+                      height={480}
+                      className={s.img}
                     />
                   ) : (
                     <svg viewBox="0 0 160 100"><path d="M20 70C50 30 80 90 110 50S140 30 145 25" fill="none" stroke="#12B76A" strokeWidth="12" strokeLinecap="round" /></svg>
