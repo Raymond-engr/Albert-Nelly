@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Logo } from "@/components/shared/Logo";
+import { Brand } from "@/components/shared/Logo";
 import { ShowroomProviders } from "@/components/showroom/Providers";
 import RegistrationPanel from "@/components/showroom/RegistrationPanel";
 import { OpenButton } from "@/components/shared/OpenButton";
@@ -24,8 +24,8 @@ export default function NotFound() {
     <ShowroomProviders>
       <main data-inert-on-modal className="grid min-h-[100dvh] place-items-center bg-paper px-6 py-16 text-ink">
         <div className="wrap flex flex-col items-center text-center">
-          <Link href="/" aria-label={`${site.name} Digital Services, home`} className="mb-12 block">
-            <Logo aria-hidden="true" role="presentation" aria-label={undefined} className="h-8" />
+          <Link href="/" aria-label={`${site.name} Digital Services, home`} className="mb-12 block text-ink no-underline">
+            <Brand size="lg" />
           </Link>
 
           <p aria-hidden="true" className="font-display text-[clamp(96px,22vw,200px)] leading-none font-bold tracking-tighter text-ink">

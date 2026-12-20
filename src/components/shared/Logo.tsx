@@ -29,3 +29,21 @@ export function LogoMark({ title = NAME, className = "", ...rest }: Props) {
     </svg>
   );
 }
+
+/**
+ * The header brand: the AD mark with the name as real text beside it. The traced lockup
+ * (Logo) keeps its name too small to read at navigation size, so UI chrome uses this.
+ * Size "lg" is for the 404 page. Text takes the surrounding text colour; the mark follows --logo.
+ */
+export function Brand({ size = "md", className = "" }: { size?: "md" | "lg"; className?: string }) {
+  const lg = size === "lg";
+  return (
+    <span className={`inline-flex items-center ${lg ? "gap-3.5" : "gap-2.5"} ${className}`}>
+      <LogoMark aria-hidden="true" role="presentation" aria-label={undefined} className={lg ? "h-12" : "h-9"} />
+      <span className="flex flex-col leading-none">
+        <span className={`font-display font-bold tracking-tight ${lg ? "text-[26px]" : "text-[18px]"}`}>Albert Nelly</span>
+        <span className={`font-semibold uppercase opacity-80 ${lg ? "mt-1.5 text-[12px] tracking-[0.16em]" : "mt-1 text-[10.5px] tracking-[0.14em]"}`}>Digital Services</span>
+      </span>
+    </span>
+  );
+}

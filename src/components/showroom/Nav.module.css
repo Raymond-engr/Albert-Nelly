@@ -2,8 +2,8 @@
 .solid { background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); border-bottom-color: color-mix(in srgb, var(--line) 70%, transparent); }
 .logo { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--ink); text-decoration: none; transition: opacity 0.2s ease; }
 .logo:hover { opacity: 0.85; }
-.logo svg { height: 26px; width: auto; display: block; }
-@media (max-width: 380px) { .logo svg { height: 22px; } }
+.logo svg { display: block; flex: none; }
+@media (max-width: 380px) { .logo svg { height: 32px; } }
 .links { display: flex; align-items: center; gap: 24px; }
 .links a { position: relative; color: var(--ink); text-decoration: none; font-weight: 500; font-size: 15px; opacity: 0.82; padding-block: 4px; transition: color 0.2s ease, opacity 0.2s ease; }
 .links a:hover, .links a.active { color: var(--gd); opacity: 1; }
