@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="wrap flex flex-wrap items-center justify-between gap-4 text-sm">
         <span className="font-display text-lg font-bold">{site.name}</span>
         <nav aria-label="Legal" className="flex gap-6">
-          <Link href="/privacy" className="text-ink/80 transition-colors duration-200 hover:text-deep">Privacy</Link>
+          <Link href="/privacy-policy" className="text-ink/80 transition-colors duration-200 hover:text-deep">Privacy</Link>
           <Link href="/terms" className="text-ink/80 transition-colors duration-200 hover:text-deep">Terms</Link>
         </nav>
       </div>

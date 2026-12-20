@@ -24,6 +24,10 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  async redirects() {
+    // The privacy page moved from /privacy to /privacy-policy.
+    return [{ source: "/privacy", destination: "/privacy-policy", permanent: true }];
+  },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },
