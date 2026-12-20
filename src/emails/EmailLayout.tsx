@@ -30,7 +30,7 @@ export interface EmailLayoutProps {
 export function EmailLayout({
   preview,
   heading,
-  unsubscribeUrl = "https://albertnelly.com/unsubscribe",
+  unsubscribeUrl = "https://albertnellydigital.com/unsubscribe",
   children,
 }: EmailLayoutProps) {
   return (
@@ -55,7 +55,17 @@ export function EmailLayout({
 
           <Section style={emailStyles.footer}>
             <Text style={emailStyles.footerText}>
-              Albert Nelly. You are receiving this email because you registered on our website.{" "}
+              This is an automated message, so please do not reply to this email. For any
+              inquiry, message us on WhatsApp.
+            </Text>
+            <Section style={emailStyles.footerBtnContainer}>
+              <Link href={getContactWhatsAppUrl()} style={emailStyles.footerButton}>
+                Chat with us on WhatsApp
+              </Link>
+            </Section>
+            <Text style={emailStyles.footerText}>
+              Albert Nelly Digital. You are receiving this email because you registered on our
+              website.{" "}
               <Link href={unsubscribeUrl} style={emailStyles.footerLink}>
                 Unsubscribe
               </Link>
@@ -137,6 +147,19 @@ export const emailStyles: Record<string, React.CSSProperties> = {
     color: "#42594E",
     lineHeight: "1.5",
     margin: 0,
+  },
+  footerBtnContainer: {
+    margin: "16px 0",
+  },
+  footerButton: {
+    backgroundColor: "#25D366",
+    color: "#FFFFFF",
+    fontWeight: "bold",
+    fontSize: "13px",
+    padding: "10px 18px",
+    borderRadius: "9999px",
+    textDecoration: "none",
+    display: "inline-block",
   },
   footerLink: {
     color: "#06281E",
