@@ -32,3 +32,5 @@ One line per patch: `date | patch | slots | source | deps added`.
 2026-12-20 | 0005-main-work-above-schools | page order, Nav (main), Work scene | new: optional `sectionOrder` prop on Showroom, `mainSectionOrder` in slots.ts, `site.mainNav`; Work scene sch -> shp (dim) | none
 
 2026-12-20 | 0012-web-mobile-app-development-and-selected-works | copy (data/copy.ts, data/services.ts, control-room demo data), heading "Selected works." | new: supabase/migrations/20261220090000_rename_web_mobile_app_development.sql | none
+
+2026-12-20 | 0013-services-four-items-fixed-order | Services (main) | needs 0012; order fixed in code: Web and Mobile App Development, UI/UX Design, Graphics Design, Art and Painting; School Websites no longer listed in What we do | none

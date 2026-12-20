@@ -11,6 +11,9 @@ import type { Service } from "@/types/content";
 import type { SceneId } from "@/types/scene";
 import s from "./Services.module.css";
 
+/** What we do shows four services, in this order. It is fixed here, so the Control Room's order cannot rearrange it. School Websites has its own section (Schools). */
+const SHOWN: SceneId[] = ["dev", "wire", "shp", "cv"];
+
 // Same event name as HL_EVENT in ./scenes. The Stage listens for it and lights up the matching 3D object.
 const lightUp = (id: SceneId | null) => window.dispatchEvent(new CustomEvent("albert:hl", { detail: id }));
 
@@ -43,12 +46,13 @@ function ServiceCard({ service, index, active, onActive }: { service: Service; i
 export default function Services() {
   const [active, setActive] = useState(-1);
   const { services } = useSiteContent();
+  const shown = SHOWN.flatMap((id) => services.find((x) => x.scene === id) ?? []);
   return (
     <SceneSection scene="wire" path="wire dev shp" id="services" className="section">
       <div className="wrap">
         <div className="col">
           <h2>{copy.services.title}</h2>
-          {services.map((sv, i) => (
+          {shown.map((sv, i) => (
             <ServiceCard key={sv.title} service={sv} index={i} active={active === i} onActive={() => setActive(i)} />
           ))}
         </div>
