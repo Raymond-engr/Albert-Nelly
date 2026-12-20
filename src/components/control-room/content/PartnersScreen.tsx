@@ -88,11 +88,15 @@ function PartnerForm({ item, onClose }: { item: Partner | null; onClose: () => v
         );
 
         if (uploadRes?.signedUrl) {
-          await fetch(uploadRes.signedUrl, {
+          const putRes = await fetch(uploadRes.signedUrl, {
             method: "PUT",
             headers: { "Content-Type": logoFile.type },
             body: logoFile,
           });
+          if (!putRes.ok) {
+            const detail = await putRes.text().catch(() => "");
+            throw new Error(detail ? `Logo upload failed: ${detail}` : `Logo upload failed (${putRes.status}).`);
+          }
           finalLogoPath = uploadRes.path;
         }
       }

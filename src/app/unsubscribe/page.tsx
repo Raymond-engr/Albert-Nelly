@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { verifyUnsubscribeToken } from "@/lib/unsubscribe";
-import { getAdminClient } from "@/lib/supabase/admin";
+import { unsubscribeLeadByToken } from "@/lib/unsubscribe";
 
 export const dynamic = "force-dynamic";
 
@@ -11,7 +10,9 @@ interface UnsubscribePageProps {
 export default async function UnsubscribePage({ searchParams }: UnsubscribePageProps) {
   const { t: token } = await searchParams;
 
-  if (!token) {
+  const outcome = await unsubscribeLeadByToken(token);
+
+  if (!outcome.ok && outcome.reason === "missing_token") {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#FAF8F5] p-6 text-[#06281E] font-sans">
         <div className="max-w-md w-full rounded-2xl border border-[#E5E7EB] bg-white p-8 text-center shadow-sm">
@@ -31,9 +32,7 @@ export default async function UnsubscribePage({ searchParams }: UnsubscribePageP
     );
   }
 
-  const leadId = verifyUnsubscribeToken(token);
-
-  if (!leadId) {
+  if (!outcome.ok && outcome.reason === "invalid_token") {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#FAF8F5] p-6 text-[#06281E] font-sans">
         <div className="max-w-md w-full rounded-2xl border border-[#E5E7EB] bg-white p-8 text-center shadow-sm">
@@ -53,12 +52,17 @@ export default async function UnsubscribePage({ searchParams }: UnsubscribePageP
     );
   }
 
-  const admin = getAdminClient();
-  if (admin) {
-    await admin
-      .from("leads")
-      .update({ unsubscribed_at: new Date().toISOString() })
-      .eq("id", leadId);
+  if (!outcome.ok) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[#FAF8F5] p-6 text-[#06281E] font-sans">
+        <div className="max-w-md w-full rounded-2xl border border-[#E5E7EB] bg-white p-8 text-center shadow-sm">
+          <h1 className="text-xl font-bold mb-2">Unable to Unsubscribe Right Now</h1>
+          <p className="text-sm text-[#42594E]">
+            Something went wrong while updating your preferences. Please try again in a moment.
+          </p>
+        </div>
+      </div>
+    );
   }
 
   return (

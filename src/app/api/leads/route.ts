@@ -1,7 +1,7 @@
 import { NextResponse, after } from "next/server";
 import { validatePayload } from "@/lib/validation";
 import { getAdminClient } from "@/lib/supabase/admin";
-import { getUnsubscribeUrl } from "@/lib/unsubscribe";
+import { getUnsubscribeUrl, getOneClickUnsubscribeUrl } from "@/lib/unsubscribe";
 import { renderWelcomeEmail } from "@/emails";
 import { sendEmail } from "@/lib/email";
 import { checkRateLimit } from "@/lib/rate-limit";
@@ -88,6 +88,7 @@ export async function POST(req: Request) {
     after(async () => {
       try {
         const unsubscribeUrl = getUnsubscribeUrl(leadId);
+        const listUnsubscribeUrl = getOneClickUnsubscribeUrl(leadId);
         const { html, text } = await renderWelcomeEmail({ name: recipientName, unsubscribeUrl });
         await sendEmail({
           to: recipientEmail,
@@ -95,6 +96,7 @@ export async function POST(req: Request) {
           html,
           text,
           unsubscribeUrl,
+          listUnsubscribeUrl,
         });
       } catch (err) {
         logger.error("[leads] Failed to send welcome email:", { err: String(err) });

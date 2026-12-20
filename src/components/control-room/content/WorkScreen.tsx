@@ -86,11 +86,15 @@ function WorkForm({ item, onClose }: { item: WorkItem | null; onClose: () => voi
         );
 
         if (uploadRes?.signedUrl) {
-          await fetch(uploadRes.signedUrl, {
+          const putRes = await fetch(uploadRes.signedUrl, {
             method: "PUT",
             headers: { "Content-Type": imageFile.type },
             body: imageFile,
           });
+          if (!putRes.ok) {
+            const detail = await putRes.text().catch(() => "");
+            throw new Error(detail ? `Screenshot upload failed: ${detail}` : `Screenshot upload failed (${putRes.status}).`);
+          }
           finalImagePath = uploadRes.path;
         }
       }

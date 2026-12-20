@@ -1,0 +1,44 @@
+name: Supabase Keep-Alive
+
+on:
+  schedule:
+    # Runs every Monday and Thursday at 09:00 UTC (well within the 7-day inactivity window)
+    - cron: "0 9 * * 1,4"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping-database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Send read-only health check to Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          set -euo pipefail
+
+          if [[ -z "${SUPABASE_URL}" || -z "${SUPABASE_KEY}" ]]; then
+            echo "::error::Missing SUPABASE_URL or SUPABASE_PUBLISHABLE_KEY repository secret."
+            exit 1
+          fi
+
+          url="${SUPABASE_URL%/}/rest/v1/services?select=id&limit=1"
+          headers=(-H "apikey: ${SUPABASE_KEY}")
+
+          # Legacy JWT anon keys also accept Authorization: Bearer; new sb_publishable_* keys use apikey only.
+          if [[ "${SUPABASE_KEY}" == eyJ* ]]; then
+            headers+=(-H "Authorization: Bearer ${SUPABASE_KEY}")
+          fi
+
+          status=$(curl -sS -o /tmp/response.json -w "%{http_code}" "${headers[@]}" "${url}")
+          echo "HTTP status: ${status}"
+
+          if [[ "${status}" -lt 200 || "${status}" -ge 300 ]]; then
+            echo "::error::Supabase health check failed (HTTP ${status}): $(cat /tmp/response.json)"
+            exit 1
+          fi
+
+          echo "Supabase database responded successfully."

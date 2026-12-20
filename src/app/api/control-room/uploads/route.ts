@@ -32,10 +32,10 @@ export async function POST(req: Request) {
 
     const storagePath = getStoragePath(entityType, entityId, contentType);
 
-    // Call Supabase storage to generate a signed upload URL
+    // Call Supabase storage to generate a signed upload URL (upsert allows replacing existing files)
     const { data: uploadData, error: uploadErr } = await supabase.storage
       .from(MEDIA_BUCKET)
-      .createSignedUploadUrl(storagePath);
+      .createSignedUploadUrl(storagePath, { upsert: true });
 
     if (uploadErr || !uploadData) {
       throw new HttpError(500, `Storage error: ${uploadErr?.message || "Failed to create signed upload URL."}`);

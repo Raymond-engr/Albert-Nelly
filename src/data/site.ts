@@ -1,10 +1,11 @@
-const digits = (process.env.NEXT_PUBLIC_WA_NUMBER ?? "2340000000000").replace(/\D/g, "");
+const rawDigits = (process.env.NEXT_PUBLIC_WA_NUMBER ?? "").replace(/\D/g, "");
+const digits = rawDigits && !/^2340+$/.test(rawDigits) ? rawDigits : "2348149673898";
 
 export const site = {
   name: "Albert Nelly",
   whatsappNumber: digits,
   whatsappDisplay: `+${digits}`,
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@yourdomain.com",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@albertnelly.com",
   social: process.env.NEXT_PUBLIC_SOCIAL_HANDLE ?? "@albertnelly",
   nav: [
     { href: "#services", label: "Services" },

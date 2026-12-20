@@ -113,4 +113,71 @@ describe("POST /api/cron/birthdays", () => {
       })
     );
   });
+
+  it("does not record birthday_sends when provider returns an error", async () => {
+    vi.spyOn(emailModule, "sendEmail").mockResolvedValue({ id: "", error: "Rate limited" });
+
+    const insertSpy = vi.fn().mockResolvedValue({ data: null, error: null });
+    const mockAdmin = {
+      from: vi.fn().mockImplementation((table: string) => {
+        if (table === "settings") {
+          return {
+            select: vi.fn().mockReturnValue({
+              single: vi.fn().mockResolvedValue({ data: { birthday_discount: 10 }, error: null }),
+            }),
+          };
+        }
+        if (table === "leads") {
+          return {
+            select: vi.fn().mockReturnValue({
+              neq: vi.fn().mockReturnValue({
+                eq: vi.fn().mockReturnValue({
+                  is: vi.fn().mockReturnValue({
+                    eq: vi.fn().mockReturnValue({
+                      eq: vi.fn().mockResolvedValue({
+                        data: [{ id: "lead-fail-1", name: "Tobi", email: "tobi@example.com", birth_month: 1, birth_day: 1 }],
+                        error: null,
+                      }),
+                      in: vi.fn().mockResolvedValue({
+                        data: [{ id: "lead-fail-1", name: "Tobi", email: "tobi@example.com", birth_month: 1, birth_day: 1 }],
+                        error: null,
+                      }),
+                    }),
+                  }),
+                }),
+              }),
+            }),
+          };
+        }
+        if (table === "birthday_sends") {
+          return {
+            select: vi.fn().mockReturnValue({
+              eq: vi.fn().mockReturnValue({
+                in: vi.fn().mockResolvedValue({ data: [], error: null }),
+              }),
+            }),
+            insert: insertSpy,
+          };
+        }
+        return {};
+      }),
+    };
+
+    vi.spyOn(adminModule, "getAdminClient").mockReturnValue(
+      mockAdmin as unknown as ReturnType<typeof adminModule.getAdminClient>
+    );
+
+    const req = new Request("http://localhost:3000/api/cron/birthdays", {
+      method: "POST",
+      headers: { authorization: "Bearer test-cron-secret" },
+    });
+
+    const res = await POST(req);
+    expect(res.status).toBe(200);
+    const json = await res.json();
+    expect(json.ok).toBe(false);
+    expect(json.sent).toBe(0);
+    expect(json.failed).toBe(1);
+    expect(insertSpy).not.toHaveBeenCalled();
+  });
 });
