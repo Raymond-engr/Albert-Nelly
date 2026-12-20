@@ -1,4 +1,5 @@
 import { OpenButton } from "@/components/shared/OpenButton";
+import { SocialLinks } from "@/components/shared/SocialLinks";
 import { SceneSection } from "@/components/shared/SceneSection";
 import { copy } from "@/data/copy";
 import { site } from "@/data/site";
@@ -13,9 +14,9 @@ export default function Join() {
           <div className="my-5"><OpenButton variant="sun" big>{copy.join.cta}</OpenButton></div>
           <p className="note">
             WhatsApp {site.whatsappDisplay}<br />
-            <a href={`mailto:${site.email}`}>{site.email}</a><br />
-            {site.social}
+            <a href={`mailto:${site.email}`}>{site.email}</a>
           </p>
+          <SocialLinks variant="list" className="note mt-2" />
         </div>
       </div>
     </SceneSection>

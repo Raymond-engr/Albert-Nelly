@@ -9,10 +9,13 @@ import {
   Text,
   Link,
   Hr,
+  Img,
   Preview,
+  Row,
+  Column,
 } from "@react-email/components";
 
-const DEFAULT_WA_DIGITS = "2348149673898";
+const DEFAULT_WA_DIGITS = "2347047606673";
 
 export function getContactWhatsAppUrl(): string {
   const configured = (process.env.NEXT_PUBLIC_WA_NUMBER ?? "").replace(/\D/g, "");
@@ -40,7 +43,21 @@ export function EmailLayout({
       <Body style={emailStyles.main}>
         <Container style={emailStyles.container}>
           <Section style={emailStyles.header}>
-            <Text style={emailStyles.logoText}>Albert Nelly</Text>
+            <Row>
+              <Column style={{ width: "58px", verticalAlign: "middle" }}>
+                <Img
+                  src="https://albertnellydigital.com/email-mark.png"
+                  alt="Albert Nelly Digital Services"
+                  width="45"
+                  height="30"
+                  style={emailStyles.logoImg}
+                />
+              </Column>
+              <Column style={{ verticalAlign: "middle" }}>
+                <Text style={emailStyles.logoText}>Albert Nelly</Text>
+                <Text style={emailStyles.logoSub}>DIGITAL SERVICES</Text>
+              </Column>
+            </Row>
           </Section>
 
           <Section style={emailStyles.heroBanner}>
@@ -95,6 +112,8 @@ export const emailStyles: Record<string, React.CSSProperties> = {
     padding: "20px 24px",
     borderBottom: "1px solid #F3F4F6",
   },
+  logoSub: { fontSize: "10px", letterSpacing: "1.5px", fontWeight: "bold", color: "#0A7D4A", margin: "2px 0 0" },
+  logoImg: { display: "block", height: "auto", border: 0 },
   logoText: {
     fontSize: "18px",
     fontWeight: "bold",
