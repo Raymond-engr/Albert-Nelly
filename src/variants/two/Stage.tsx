@@ -12,7 +12,7 @@ const StageGL = dynamic(() => import("./StageGL"), { ssr: false });
 /** Fixed background: a painted canvas that becomes a wireframe, devices, shapes, a school, a network and a speech bubble. */
 export default function Stage() {
   const { scene, dim } = useScene();
-  // Adapts at runtime, or is pinned in development by NEXT_PUBLIC_MOTION_MODE. See src/lib/motion.ts.
+  // Adapts at runtime, or is pinned by NEXT_PUBLIC_MOTION_MODE. See src/lib/motion.ts.
   const mode = useMotionMode();
   const [failed, setFailed] = useState(false);
   return (

@@ -17,13 +17,23 @@ Without Supabase keys the site runs in **demo mode**: the registration form work
 
 Animation runs in three modes: **full**, **light** and **still**. By default the site adapts at runtime to the connection (data saver, 2G/3G, slow round trips), low memory, reduced motion and the frame rate it actually achieves. Changes are gradual: down one mode per second, up only after a better connection has held for 6 seconds. Browsers without the Network Information API (Safari, Firefox) adapt by frame rate and reduced motion only.
 
-To test one mode in development, add this to `.env.development.local` and restart `pnpm dev`:
+To pin one mode for every visitor, in development and in production, set this in `.env.local` (or the host's environment). It is read at build time, so restart `pnpm dev` or rebuild after changing it:
 
 ```
-NEXT_PUBLIC_MOTION_MODE=still   # full | light | still. Empty or missing = adapt.
+NEXT_PUBLIC_MOTION_MODE=still   # full | light | still. Empty or dynamic = adapt.
 ```
 
-Production builds ignore it. The current mode is on `<html data-motion>` and logged in the console in development. Logic: `src/lib/motion.ts`, hook: `src/hooks/useMotionMode.ts`.
+A pinned mode is forced on every visitor, slow phones included. The current mode is on `<html data-motion>` and logged in the console in development. Logic: `src/lib/motion.ts`, hook: `src/hooks/useMotionMode.ts`.
+
+## Theme
+
+Every page uses one theme, set by `NEXT_PUBLIC_THEME` in `.env.local` (or the host's environment). It is read at build time, so restart `pnpm dev` or rebuild after changing it:
+
+```
+NEXT_PUBLIC_THEME=light   # empty = dark (whatever the device prefers) | light | dynamic = follows the device
+```
+
+It is applied on the server as `<html data-theme>`, so there is no flash of the wrong theme. Code that picks colours itself calls `isDarkTheme()` from `src/lib/theme.ts`, never `matchMedia("(prefers-color-scheme: dark)")`. Variants one and three have their own hard-coded colours and do not follow the setting fully.
 
 ## Connect Supabase
 

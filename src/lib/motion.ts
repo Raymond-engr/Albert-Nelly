@@ -3,8 +3,9 @@ import type { MotionMode } from "@/types/motion";
 /**
  * Motion modes: Full, Light and Still.
  *
- * - Development: NEXT_PUBLIC_MOTION_MODE=full|light|still pins the mode. Production builds ignore it.
- * - Otherwise the mode adapts at runtime. Reduced motion, data saver, a slow connection or low memory
+ * - NEXT_PUBLIC_MOTION_MODE=full|light|still pins the mode for every visitor, in development and in production
+ *   (read at build time). Unset, or "dynamic", means the mode adapts at runtime.
+ * - Adapting:  Reduced motion, data saver, a slow connection or low memory
  *   set a ceiling; a stage that renders frames can lower it further with reportFps().
  * - Changes are gradual: down one mode per second, up only after the better condition has held for
  *   UP_AFTER_MS, so a flickering connection does not make the page flicker with it.
@@ -25,9 +26,8 @@ const REDUCED = "(prefers-reduced-motion: reduce)";
 type Conn = EventTarget & { effectiveType?: string; downlink?: number; rtt?: number; saveData?: boolean };
 const connection = () => (navigator as Navigator & { connection?: Conn }).connection;
 
-/** Development only. In a production build this is always null. */
+/** The pinned mode from NEXT_PUBLIC_MOTION_MODE, or null when unset or "dynamic" (adapt). */
 export function forcedMotionMode(): MotionMode | null {
-  if (process.env.NODE_ENV === "production") return null;
   const v = process.env.NEXT_PUBLIC_MOTION_MODE?.trim().toLowerCase();
   return v === "full" || v === "light" || v === "still" ? v : null;
 }
@@ -74,7 +74,7 @@ function init() {
   ready = true;
   current = target();
   document.documentElement.dataset.motion = current;
-  if (forcedMotionMode()) console.info(`[motion] ${current} (pinned by NEXT_PUBLIC_MOTION_MODE)`);
+  if (forcedMotionMode() && process.env.NODE_ENV !== "production") console.info(`[motion] ${current} (pinned by NEXT_PUBLIC_MOTION_MODE)`);
 }
 
 function tick() {

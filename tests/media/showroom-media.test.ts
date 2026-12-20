@@ -34,7 +34,11 @@ describe("Showroom Media Rendering", () => {
     vi.spyOn(providerModule, "useSiteContent").mockReturnValue(mockContent);
 
     const html = renderToStaticMarkup(
-      React.createElement(SceneProvider, null, React.createElement(Work))
+      React.createElement(
+        SceneProvider,
+        null,
+        React.createElement(RegistrationProvider, null, React.createElement(Work))
+      )
     );
 
     expect(html).toContain("Branding for PayWave");
