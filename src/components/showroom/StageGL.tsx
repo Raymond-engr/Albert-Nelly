@@ -68,6 +68,7 @@ export default function StageGL({ shared, lite, still, onReady }: { shared: RefO
   const liteRef = useRef(lite);
   const stillRef = useRef(still);
   const sigRef = useRef(""); // Still renders one frame, then again only when the visible scene changes
+  const wpRef = useRef(0); // the Selected work turn at the last rendered frame
   const resync = useRef<(() => void) | null>(null);
 
   useEffect(() => {
@@ -155,7 +156,10 @@ export default function StageGL({ shared, lite, still, onReady }: { shared: RefO
       raf = requestAnimationFrame(loop);
       const sh = shared.current;
       const still = stillRef.current;
-      if (document.hidden || sh.dim || sh.veil > 0.98) { fa = 0; fn = 0; return; } // Selected Work: the backdrop is still and the render loop rests. What we do: the row has its own 3D and veils this one
+      // Selected Work: the backdrop is dim and the render loop rests, except for the moments its sideways row turns the object. What we do: the row has its own 3D and veils this one.
+      const turning = Math.abs(sh.wp - wpRef.current) > 0.0005;
+      if (document.hidden || (sh.dim && !turning) || sh.veil > 0.98) { fa = 0; fn = 0; return; }
+      wpRef.current = sh.wp;
       const cv = items.get("cv");
       if (cv && !t0) t0 = t;
       if (cv && t0) {
@@ -177,7 +181,7 @@ export default function StageGL({ shared, lite, still, onReady }: { shared: RefO
         it.root.scale.setScalar(1 + 0.07 * it.hv);
       });
       group.position.y = still ? 0 : Math.sin(t / 1400) * 0.08 * sh.fl;
-      group.rotation.set(-(12 - sh.py * 8) * (Math.PI / 180), (-16 + 8 * Math.sin(sh.gs * 0.8) + sh.px * 14) * (Math.PI / 180), 0);
+      group.rotation.set(-(12 - sh.py * 8) * (Math.PI / 180), (-16 + 8 * Math.sin(sh.gs * 0.8) + sh.px * 14 + sh.wp * 10) * (Math.PI / 180), 0);
       if (still) {
         // Still: one frame, repeated only when the visible scene changes. No idle float, no frame-rate reporting.
         const key = SCENE_ORDER.map((id) => sh.w[id].toFixed(2)).join() + items.size;

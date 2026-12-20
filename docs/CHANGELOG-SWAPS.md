@@ -41,6 +41,8 @@ One line per patch: `date | patch | slots | source | deps added`.
 
 2026-12-20 | 0016-services-art-ad-lettering | serviceArt.ts (Art and Painting easel) | needs 0015; the canvas now shows "AD" in a green brushstroke instead of a wave | none
 
+2026-12-20 | 0017-work-horizontal-scroller | Work (main), Stage, StageGL | new: HScroller.tsx + HScroller.module.css; every Selected works tab is one row that scrolls sideways once the cards no longer fit (3 in view on desktop, 2 on tablet, 1 plus a sliver on a phone; arrows from 600 px, a progress line, mouse drag, Full mode edge scale and fade); the row's progress turns the dimmed 3D object a little (Shared gets `wpT`, `wp`; scenes.ts gets WP_EVENT); the Paintings and Photography wall is now a row instead of columns; new copy.work.ui keys scrollPrev, scrollNext, rowLabel | none
+
 2026-12-20 | 0006-contact-details-and-socials | site.ts, Footer, Join, seo.ts, legal.ts, EmailLayout, .env.example | new: SocialIcons.tsx, SocialLinks.tsx; site.socials | none
 
 2026-12-20 | 0007-brand-logo-and-favicon | Nav, Footer, 404, emails, favicon, OG, JSON-LD logo | new: src/components/shared/Logo.tsx, --logo token, icon.svg/favicon.ico/apple-icon.png, public/logo.png, email-logo.png, og-image.png | none

@@ -95,6 +95,7 @@ export function Compare({ pair, labels = [ui.before, ui.after], ratio, mode, lar
       <div
         ref={box}
         className={`${s.cmp} ${ease ? s.ease : ""}`}
+        data-nodrag=""
         style={{ "--p": `${p}%` } as CSSProperties}
         onPointerDown={down}
         onPointerMove={move}
