@@ -1,5 +1,10 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
-import { signUnsubscribeToken, verifyUnsubscribeToken, getUnsubscribeUrl } from "@/lib/unsubscribe";
+import {
+  signUnsubscribeToken,
+  verifyUnsubscribeToken,
+  getUnsubscribeUrl,
+  getOneClickUnsubscribeUrl,
+} from "@/lib/unsubscribe";
 
 describe("Unsubscribe Token Management", () => {
   const originalEnv = process.env.UNSUBSCRIBE_SECRET;
@@ -57,5 +62,9 @@ describe("Unsubscribe Token Management", () => {
     const url = getUnsubscribeUrl(leadId, "https://albertnelly.com");
     expect(url).toMatch(/^https:\/\/albertnelly\.com\/unsubscribe\?t=/);
     expect(url).toContain(encodeURIComponent(signUnsubscribeToken(leadId)));
+
+    const oneClickUrl = getOneClickUnsubscribeUrl(leadId, "https://albertnelly.com");
+    expect(oneClickUrl).toMatch(/^https:\/\/albertnelly\.com\/api\/unsubscribe\?t=/);
+    expect(oneClickUrl).toContain(encodeURIComponent(signUnsubscribeToken(leadId)));
   });
 });

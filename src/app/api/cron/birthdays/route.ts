@@ -1,15 +1,10 @@
 import { NextResponse } from "next/server";
 import { getAdminClient } from "@/lib/supabase/admin";
-import { getUnsubscribeUrl } from "@/lib/unsubscribe";
+import { isCronAuthorized } from "@/lib/cron-auth";
+import { getUnsubscribeUrl, getOneClickUnsubscribeUrl } from "@/lib/unsubscribe";
 import { renderBirthdayEmail } from "@/emails";
 import { sendEmail } from "@/lib/email";
-
-function isAuthorized(req: Request): boolean {
-  const secret = process.env.CRON_SECRET;
-  if (!secret) return true; // dev mode
-  const authHeader = req.headers.get("authorization");
-  return authHeader === `Bearer ${secret}`;
-}
+import { logger } from "@/lib/logger";
 
 function getLagosDateParts(date: Date = new Date()) {
   const formatter = new Intl.DateTimeFormat("en-US", {
@@ -20,10 +15,11 @@ function getLagosDateParts(date: Date = new Date()) {
   });
   const parts = formatter.formatToParts(date);
   const partMap = Object.fromEntries(parts.map((p) => [p.type, p.value]));
-  const year = parseInt(partMap.year, 10);
-  const month = parseInt(partMap.month, 10);
-  const day = parseInt(partMap.day, 10);
-  return { year, month, day };
+  return {
+    year: parseInt(partMap.year, 10),
+    month: parseInt(partMap.month, 10),
+    day: parseInt(partMap.day, 10),
+  };
 }
 
 function isLeapYear(year: number): boolean {
@@ -39,7 +35,7 @@ export async function POST(req: Request) {
 }
 
 async function handleBirthdayCron(req: Request) {
-  if (!isAuthorized(req)) {
+  if (!isCronAuthorized(req)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
@@ -50,17 +46,15 @@ async function handleBirthdayCron(req: Request) {
 
   const { year, month, day } = getLagosDateParts();
 
-  // Query birthday discount from settings
   const { data: settingsRow } = await admin
     .from("settings")
     .select("birthday_discount")
     .single();
   const discount = settingsRow?.birthday_discount ?? 10;
 
-  // Determine matching days (on non-leap years, Feb 29 birthdays receive on Feb 28)
+  // On non-leap years, Feb 29 birthdays receive their greeting on Feb 28
   const isFeb28NonLeap = !isLeapYear(year) && month === 2 && day === 28;
 
-  // Query active leads with birthdays today
   let leadsQuery = admin
     .from("leads")
     .select("id, name, email, birth_day, birth_month")
@@ -82,10 +76,10 @@ async function handleBirthdayCron(req: Request) {
   }
 
   if (!candidates || candidates.length === 0) {
-    return NextResponse.json({ ok: true, sent: 0 });
+    return NextResponse.json({ ok: true, sent: 0, failed: 0 });
   }
 
-  // Idempotency: find already sent for this year
+  // Idempotency: skip leads already sent this year
   const leadIds = candidates.map((c) => c.id);
   const { data: alreadySent } = await admin
     .from("birthday_sends")
@@ -97,9 +91,11 @@ async function handleBirthdayCron(req: Request) {
   const toSend = candidates.filter((c) => !sentSet.has(c.id));
 
   let sentCount = 0;
+  let failedCount = 0;
 
   for (const lead of toSend) {
     const unsubscribeUrl = getUnsubscribeUrl(lead.id);
+    const listUnsubscribeUrl = getOneClickUnsubscribeUrl(lead.id);
     const { html, text } = await renderBirthdayEmail({
       name: lead.name || "Friend",
       discount,
@@ -112,18 +108,27 @@ async function handleBirthdayCron(req: Request) {
       html,
       text,
       unsubscribeUrl,
+      listUnsubscribeUrl,
     });
 
-    // Record in birthday_sends
+    if (sendRes.error || !sendRes.id) {
+      failedCount++;
+      logger.error("[cron] Failed to send birthday email", {
+        leadId: lead.id,
+        error: sendRes.error || "Missing provider message ID",
+      });
+      continue;
+    }
+
     await admin.from("birthday_sends").insert({
       lead_id: lead.id,
       year,
-      provider_id: sendRes.id || null,
+      provider_id: sendRes.id,
       sent_at: new Date().toISOString(),
     });
 
     sentCount++;
   }
 
-  return NextResponse.json({ ok: true, sent: sentCount });
+  return NextResponse.json({ ok: failedCount === 0, sent: sentCount, failed: failedCount });
 }

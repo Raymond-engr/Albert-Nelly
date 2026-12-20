@@ -1,4 +1,5 @@
 import { Resend } from "resend";
+import { logger } from "@/lib/logger";
 
 export interface EmailOptions {
   to: string | string[];
@@ -8,6 +9,7 @@ export interface EmailOptions {
   from?: string;
   replyTo?: string;
   unsubscribeUrl?: string;
+  listUnsubscribeUrl?: string;
   headers?: Record<string, string>;
   tags?: Array<{ name: string; value: string }>;
 }
@@ -28,12 +30,21 @@ export interface BatchSendResult {
 }
 
 let resendClient: Resend | null = null;
+let cachedApiKey: string | undefined;
+let warnedMockMode = false;
 
 function getClient(): Resend | null {
   const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) return null;
-  if (!resendClient) {
+  if (!apiKey) {
+    if (process.env.NODE_ENV === "production" && !warnedMockMode) {
+      warnedMockMode = true;
+      logger.error("[email] RESEND_API_KEY is not set in production; emails are running in mock mode.");
+    }
+    return null;
+  }
+  if (!resendClient || cachedApiKey !== apiKey) {
     resendClient = new Resend(apiKey);
+    cachedApiKey = apiKey;
   }
   return resendClient;
 }
@@ -43,19 +54,20 @@ export function getDefaultFrom(): string {
 }
 
 /**
- * Normalizes headers and attaches List-Unsubscribe when unsubscribeUrl is provided.
+ * Normalizes headers and attaches RFC 8058 List-Unsubscribe headers when provided.
  */
 function prepareHeaders(options: EmailOptions): Record<string, string> {
   const headers: Record<string, string> = { ...(options.headers || {}) };
-  if (options.unsubscribeUrl) {
-    headers["List-Unsubscribe"] = `<${options.unsubscribeUrl}>`;
+  const targetUrl = options.listUnsubscribeUrl || options.unsubscribeUrl;
+  if (targetUrl) {
+    headers["List-Unsubscribe"] = `<${targetUrl}>`;
     headers["List-Unsubscribe-Post"] = "List-Unsubscribe=One-Click";
   }
   return headers;
 }
 
 /**
- * Sends a single email via Resend or logs in mock mode if unconfigured.
+ * Sends a single email via Resend or returns a mock ID when unconfigured.
  */
 export async function sendEmail(options: EmailOptions): Promise<SendResult> {
   const client = getClient();
@@ -64,7 +76,6 @@ export async function sendEmail(options: EmailOptions): Promise<SendResult> {
 
   if (!client) {
     const mockId = `mock_${Date.now()}_${Math.random().toString(36).substring(2, 8)}`;
-    // Mock transport for offline/test environments
     return { id: mockId };
   }
 
@@ -92,7 +103,7 @@ export async function sendEmail(options: EmailOptions): Promise<SendResult> {
 }
 
 /**
- * Sends a batch of emails, partitioning into chunks of 100 to stay within provider limits.
+ * Sends a batch of emails, partitioning into chunks of 100 to stay within Resend limits.
  */
 export async function sendBatch(items: BatchEmailItem[]): Promise<BatchSendResult> {
   if (items.length === 0) {
@@ -107,7 +118,6 @@ export async function sendBatch(items: BatchEmailItem[]): Promise<BatchSendResul
     const chunk = items.slice(i, i + chunkSize);
 
     if (!client) {
-      // Mock mode for tests and demo environments
       for (let k = 0; k < chunk.length; k++) {
         const mockId = `mock_batch_${Date.now()}_${Math.random().toString(36).substring(2, 8)}`;
         allResults.push({ id: mockId });
@@ -128,15 +138,21 @@ export async function sendBatch(items: BatchEmailItem[]): Promise<BatchSendResul
       }));
 
       const { data, error } = await client.batch.send(payload);
+      const batchRows = data?.data;
 
-      if (error || !data) {
+      if (error || !Array.isArray(batchRows)) {
         const errMsg = error?.message || "Batch send failed";
         for (let k = 0; k < chunk.length; k++) {
           allResults.push({ id: "", error: errMsg });
         }
       } else {
-        for (const res of data.data) {
-          allResults.push({ id: res.id });
+        for (let k = 0; k < chunk.length; k++) {
+          const res = batchRows[k];
+          if (res?.id) {
+            allResults.push({ id: res.id });
+          } else {
+            allResults.push({ id: "", error: "Missing email ID from provider response" });
+          }
         }
       }
     } catch (err) {
