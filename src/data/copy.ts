@@ -25,6 +25,8 @@ export const copy = {
   schools: {
     title: "School packages.",
     lead: "Compare the three side by side. Running costs are below, so nothing surprises you later.",
+    // Main no longer shows the running costs table; variants two and three still use `lead` and `costsTitle`.
+    mainLead: "Compare the three side by side. Prices are in naira, and we’re happy to talk any of them through.",
     costsTitle: "Yearly running costs",
     more: "See all features",
     cta: "Talk about this package",
