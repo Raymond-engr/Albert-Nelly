@@ -42,3 +42,5 @@ One line per patch: `date | patch | slots | source | deps added`.
 2026-12-20 | 0016-services-art-ad-lettering | serviceArt.ts (Art and Painting easel) | needs 0015; the canvas now shows "AD" in a green brushstroke instead of a wave | none
 
 2026-12-20 | 0006-contact-details-and-socials | site.ts, Footer, Join, seo.ts, legal.ts, EmailLayout, .env.example | new: SocialIcons.tsx, SocialLinks.tsx; site.socials | none
+
+2026-12-20 | 0007-brand-logo-and-favicon | Nav, Footer, 404, emails, favicon, OG, JSON-LD logo | new: src/components/shared/Logo.tsx, --logo token, icon.svg/favicon.ico/apple-icon.png, public/logo.png, email-logo.png, og-image.png | none

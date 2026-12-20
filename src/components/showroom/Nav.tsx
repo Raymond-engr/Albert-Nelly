@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Logo } from "@/components/shared/Logo";
 import { OpenButton } from "@/components/shared/OpenButton";
 import { site } from "@/data/site";
 import s from "./Nav.module.css";
@@ -57,7 +58,7 @@ export default function Nav() {
   return (
     <>
       <nav data-inert-on-modal className={`${s.nav} ${solid ? s.solid : ""}`} aria-label="Main">
-        <a className={s.logo} href="#top"><i />{site.name}</a>
+        <a className={s.logo} href="#top" aria-label={`${site.name} Digital Services, back to top`}><Logo aria-hidden="true" role="presentation" aria-label={undefined} /></a>
         <div className={s.links}>
           {site.mainNav.map((l) => (
             <a
@@ -78,7 +79,7 @@ export default function Nav() {
       {menu && (
         <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" className={s.menu}>
           <div className={s.menuTop}>
-            <span className={s.logo}><i />{site.name}</span>
+            <span className={s.logo}><Logo /></span>
             <button type="button" className={s.burger} style={{ display: "inline-flex" }} aria-label="Close menu" onClick={() => setMenu(false)}>
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M5 5l14 14M19 5L5 19" /></svg>
             </button>

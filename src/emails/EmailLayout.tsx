@@ -9,6 +9,7 @@ import {
   Text,
   Link,
   Hr,
+  Img,
   Preview,
 } from "@react-email/components";
 
@@ -40,7 +41,13 @@ export function EmailLayout({
       <Body style={emailStyles.main}>
         <Container style={emailStyles.container}>
           <Section style={emailStyles.header}>
-            <Text style={emailStyles.logoText}>Albert Nelly</Text>
+            <Img
+              src="https://albertnellydigital.com/email-logo.png"
+              alt="Albert Nelly Digital Services"
+              width="220"
+              height="46"
+              style={emailStyles.logoImg}
+            />
           </Section>
 
           <Section style={emailStyles.heroBanner}>
@@ -95,6 +102,7 @@ export const emailStyles: Record<string, React.CSSProperties> = {
     padding: "20px 24px",
     borderBottom: "1px solid #F3F4F6",
   },
+  logoImg: { display: "block", height: "auto", border: 0 },
   logoText: {
     fontSize: "18px",
     fontWeight: "bold",
