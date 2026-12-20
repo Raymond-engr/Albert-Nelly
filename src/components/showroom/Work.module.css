@@ -9,11 +9,9 @@
 .tabs button { flex: none; min-height: 44px; padding: 0 18px; border: 1.5px solid var(--line); border-radius: 99px; background: color-mix(in srgb, var(--card) 88%, transparent); color: var(--ink); font: 600 15px var(--font-sans); cursor: pointer; }
 .tabs button[aria-pressed="true"] { border-color: var(--g); background: var(--g); color: #06281e; }
 
-.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
-/* Gallery: columns keep each piece at its own proportions, so a portrait stays a portrait. */
-.gal { columns: 3; column-gap: 16px; }
+/* The cards sit in a row that scrolls sideways (HScroller.module.css). A gallery piece keeps its own proportions, so a portrait stays a portrait. */
 .card, .gi { padding: 22px; border: 1.5px solid color-mix(in srgb, var(--g) 30%, transparent); border-radius: 22px; background: color-mix(in srgb, var(--card) 88%, transparent); backdrop-filter: blur(10px); }
-.gi { break-inside: avoid; margin: 0 0 16px; padding: 12px; }
+.gi { margin: 0; padding: 12px; }
 .cap { padding: 10px 6px 4px; }
 .card h3, .cap h3 { font-size: 22px; margin-bottom: 6px; }
 .chip { display: inline-block; margin-bottom: 8px; padding: 2px 12px; border-radius: 99px; background: var(--mint); font-size: 13px; font-weight: 600; }
@@ -101,5 +99,3 @@ button.mv { cursor: zoom-in; }
 .vn { display: flex; align-items: center; gap: 8px; font-size: 14px; }
 .round { width: 44px; height: 44px; border: 1.5px solid var(--line); border-radius: 50%; background: var(--card); color: var(--ink); font-size: 20px; cursor: pointer; }
 
-@media (max-width: 800px) { .gal { columns: 2; } }
-@media (max-width: 520px) { .gal { columns: 1; } }

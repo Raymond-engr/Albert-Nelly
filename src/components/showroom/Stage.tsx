@@ -7,7 +7,7 @@ import { forcedMotionMode } from "@/lib/motion";
 import { useRegistration } from "@/providers/RegistrationProvider";
 import { useScene } from "@/providers/SceneProvider";
 import type { SceneId } from "@/types/scene";
-import { HL_EVENT, LAYER_OF, newShared, SCENE_ORDER } from "./scenes";
+import { HL_EVENT, LAYER_OF, newShared, SCENE_ORDER, WP_EVENT } from "./scenes";
 import s from "./Stage.module.css";
 
 const StageGL = dynamic(() => import("./StageGL"), { ssr: false });
@@ -105,7 +105,9 @@ export default function Stage() {
     const move = (e: PointerEvent) => { if (e.pointerType === "mouse") { tx = e.clientX / innerWidth - 0.5; ty = e.clientY / innerHeight - 0.5; } };
     const hl = (e: Event) => { sh.hl = (e as CustomEvent<SceneId | null>).detail; };
     if (fine) addEventListener("pointermove", move);
+    const wp = (e: Event) => { sh.wpT = clamp((e as CustomEvent<number>).detail || 0); };
     addEventListener(HL_EVENT, hl);
+    addEventListener(WP_EVENT, wp);
 
     const frame = (t: number) => {
       raf = requestAnimationFrame(frame);
@@ -126,6 +128,7 @@ export default function Stage() {
       sh.px += (tx - sh.px) * 0.08;
       sh.py += (ty - sh.py) * 0.08;
       sh.fl += ((full ? 1 : 0) - sh.fl) * 0.05; // idle float eases in and out with the mode
+      sh.wp += ((live.current.dim ? sh.wpT : 0) * (still ? 0 : full ? 1 : 0.5) - sh.wp) * 0.08; // Selected work's row turns the object a little (only while that section is the active one): full in Full, half in Light, not at all in Still
       sh.dim = live.current.dim;
       sh.veil = veilAmount();
       wrap.current?.style.setProperty("--veil", sh.veil.toFixed(3));
@@ -142,7 +145,7 @@ export default function Stage() {
         r.querySelectorAll<SVGElement>("[data-th]").forEach((e) => { e.style.strokeDashoffset = String(1 - clamp(sh.w.net + sh.w.bub)); });
         r.parentElement?.style.setProperty("--cvw", String(sh.w.cv)); // Still: the Light 3D board fades with the first scene's weight
         const fl = Math.sin(t / 1400) * 8 * sh.fl;
-        r.style.transform = `translate3d(0,${fl}px,0) rotateX(${12 - sh.py * 8}deg) rotateY(${-16 + 8 * Math.sin(gs * 0.8) + sh.px * 14}deg)`;
+        r.style.transform = `translate3d(0,${fl}px,0) rotateX(${12 - sh.py * 8}deg) rotateY(${-16 + 8 * Math.sin(gs * 0.8) + sh.px * 14 + sh.wp * 10}deg)`;
       }
       if (hit.current) hit.current.style.visibility = tgt.active === "bub" && sh.w.bub > 0.6 ? "visible" : "hidden";
     };
@@ -151,6 +154,7 @@ export default function Stage() {
       cancelAnimationFrame(raf);
       removeEventListener("pointermove", move);
       removeEventListener(HL_EVENT, hl);
+      removeEventListener(WP_EVENT, wp);
     };
   }, [still, full]);
 

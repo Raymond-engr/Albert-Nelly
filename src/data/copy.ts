@@ -60,6 +60,10 @@ export const copy = {
       prototype: "Open prototype",
       screenPrev: "Previous screen",
       screenNext: "Next screen",
+      // Optional field used by main: the sideways row of works (arrows, and the name of each row for screen readers).
+      scrollPrev: "Show earlier works",
+      scrollNext: "Show more works",
+      rowLabel: "projects",
     },
   },
   referral: {
