@@ -17,7 +17,7 @@ function getSecret(): string {
 }
 
 function getBaseSiteUrl(siteUrl?: string): string {
-  return (siteUrl || process.env.SITE_URL || "https://albertnelly.com").replace(/\/$/, "");
+  return (siteUrl || process.env.SITE_URL || "https://albertnellydigital.com").replace(/\/$/, "");
 }
 
 /**

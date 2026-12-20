@@ -2,7 +2,7 @@
 .root { position: fixed; inset: 0; perspective: 1100px; z-index: 0; pointer-events: none; overflow: hidden; transition: opacity 0.6s; }
 .dim { opacity: 0.3; }
 .sc, .hit { width: 300px; height: 400px; left: calc(100% - 340px - 5vw); top: calc(50% - 190px); transform: scale(var(--k, 1)); }
-.sc { position: absolute; transition: top 0.6s, transform 0.6s; }
+.sc { position: absolute; transition: top 0.6s, transform 0.6s; opacity: calc(1 - var(--veil, 0)); } /* --veil is set by the Stage while a veil section (What we do) is on screen */
 .hit { position: fixed; z-index: 3; pointer-events: none; }
 @media (max-width: 860px) { .sc, .hit { --k: 0.62; left: calc(50% - 150px); top: calc(14vh - 60px); } }
 .rig { position: absolute; inset: 0; transform-style: preserve-3d; }

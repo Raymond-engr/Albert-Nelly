@@ -10,7 +10,7 @@ export const copy = {
     lead: "Websites, apps, design and art for founders, schools and businesses.",
     scenes: [
       { label: "UI/UX design", title: "It starts with one stroke.", body: "We sketch the idea, shape the screens and test them before a single line of code." },
-      { label: "Web and mobile development", title: "Then we make it real.", body: "One design, built for the phone in your hand and the browser on your desk." },
+      { label: "Web and mobile app development", title: "Then we make it real.", body: "One design, built for the phone in your hand and the browser on your desk." },
     ],
     talkLead: "Tap the bubble. A short chat, then WhatsApp.",
     alt: "A white canvas. A green brushstroke becomes a screen wireframe, then a phone and browser, then a speech bubble that says Let’s talk.",
@@ -33,7 +33,7 @@ export const copy = {
     aiTooltip: "Answers questions using the school’s own documents.",
   },
   work: {
-    title: "Selected work.",
+    title: "Selected works.",
     lead: "A few recent projects across design, print, photography and software.",
     // Optional field used by variant two: tab names, card buttons and the labels inside the gallery and viewer.
     ui: {

@@ -50,7 +50,7 @@ function getClient(): Resend | null {
 }
 
 export function getDefaultFrom(): string {
-  return process.env.EMAIL_FROM || "Albert Nelly <hello@albertnelly.com>";
+  return process.env.EMAIL_FROM || "Albert Nelly Digital <info@albertnellydigital.com>";
 }
 
 /**

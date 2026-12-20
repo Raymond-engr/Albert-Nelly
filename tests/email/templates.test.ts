@@ -19,6 +19,20 @@ describe("Email Templates Rendering", () => {
     expect(text.toUpperCase()).toContain("TUNDE");
   });
 
+  it("puts the do-not-reply notice and WhatsApp button in every footer", async () => {
+    const renders = await Promise.all([
+      renderWelcomeEmail({}),
+      renderBirthdayEmail({}),
+      renderCampaignEmail({ ctaUrl: "https://albertnellydigital.com/#work" }),
+    ]);
+
+    for (const { html } of renders) {
+      expect(html).toContain("do not reply to this email");
+      expect(html).toContain("Chat with us on WhatsApp");
+      expect(html).toContain("https://wa.me/");
+    }
+  });
+
   it("renders Birthday email with discount voucher and partner ideas", async () => {
     const { html, text } = await renderBirthdayEmail({
       name: "Chidinma",

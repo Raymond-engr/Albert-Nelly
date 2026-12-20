@@ -1,9 +1,22 @@
-.svc { margin-bottom: 30px; transition: background-color 0.3s ease, border-color 0.3s ease; }
+/* What we do: one row of four cards. Each card has an art box; the 3D object (ServicesGL) is drawn on it, or a flat icon until the 3D is ready. */
+.row { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 40px; }
+.svc { display: flex; flex-direction: column; align-items: flex-start; transition: background-color 0.3s ease, border-color 0.3s ease; }
+.svc > :last-child { margin-top: auto; } /* the button sits at the bottom of every card, whatever the text above it */
 .act { background: var(--mint); }
-.ic { display: block; width: 28px; height: 28px; margin-bottom: 14px; background: color-mix(in srgb, var(--g) 22%, transparent); border: 2px solid var(--gd); border-radius: 10px; }
-.ic0 { border-radius: 4px 18px; }
-.ic1 { background: none; border-radius: 6px; }
-.ic2 { border-radius: 8px; }
+.art { position: relative; align-self: stretch; height: clamp(170px, 17vw, 220px); margin: -6px 0 6px; display: grid; place-items: center; }
+.ic { display: block; width: 56px; height: 56px; background: color-mix(in srgb, var(--g) 22%, transparent); border: 2px solid var(--gd); border-radius: 14px; transition: opacity 0.4s ease; }
+.gl .ic { opacity: 0; } /* the 3D is on screen, so the flat icon steps aside */
+.ic0 { border-radius: 8px 28px; }
+.ic1 { background: none; border-radius: 8px; }
+.ic2 { border-radius: 12px; }
 .ic3 { border-radius: 50%; }
-.ic4 { border-radius: 4px 14px; }
 .badge { display: inline-block; font-size: 13px; font-weight: 600; background: var(--mint); color: var(--gd); border: 1px solid color-mix(in srgb, var(--g) 40%, transparent); border-radius: 999px; padding: 2px 12px; margin-bottom: 10px; }
+/* Tablets: two by two. Phones: one under another. */
+@media (max-width: 999px) {
+  .row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .art { height: clamp(170px, 26vw, 230px); }
+}
+@media (max-width: 599px) {
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .art { height: 210px; }
+}
