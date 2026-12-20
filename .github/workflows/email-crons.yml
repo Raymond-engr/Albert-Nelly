@@ -1,0 +1,70 @@
+name: Email Automation Crons
+
+on:
+  schedule:
+    # Check scheduled campaigns every 15 minutes
+    - cron: "*/15 * * * *"
+    # Send birthday emails daily at 06:00 UTC (07:00 Africa/Lagos)
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "Which cron endpoint to trigger"
+        required: true
+        type: choice
+        default: "both"
+        options:
+          - both
+          - send-scheduled
+          - birthdays
+
+permissions: {}
+
+jobs:
+  send-scheduled:
+    if: >-
+      (github.event_name == 'schedule' && github.event.schedule == '*/15 * * * *') ||
+      (github.event_name == 'workflow_dispatch' && (inputs.job == 'both' || inputs.job == 'send-scheduled'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Trigger scheduled campaigns endpoint
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${APP_URL}" || -z "${CRON_SECRET}" ]]; then
+            echo "::error::Missing APP_URL or CRON_SECRET repository secret."
+            exit 1
+          fi
+          status=$(curl -sS -o /tmp/res.json -w "%{http_code}" \
+            -X POST \
+            -H "Authorization: Bearer ${CRON_SECRET}" \
+            "${APP_URL%/}/api/cron/send-scheduled")
+          echo "HTTP ${status}: $(cat /tmp/res.json)"
+          [[ "${status}" -ge 200 && "${status}" -lt 300 ]]
+
+  birthdays:
+    if: >-
+      (github.event_name == 'schedule' && github.event.schedule == '0 6 * * *') ||
+      (github.event_name == 'workflow_dispatch' && (inputs.job == 'both' || inputs.job == 'birthdays'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Trigger daily birthday emails endpoint
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${APP_URL}" || -z "${CRON_SECRET}" ]]; then
+            echo "::error::Missing APP_URL or CRON_SECRET repository secret."
+            exit 1
+          fi
+          status=$(curl -sS -o /tmp/res.json -w "%{http_code}" \
+            -X POST \
+            -H "Authorization: Bearer ${CRON_SECRET}" \
+            "${APP_URL%/}/api/cron/birthdays")
+          echo "HTTP ${status}: $(cat /tmp/res.json)"
+          [[ "${status}" -ge 200 && "${status}" -lt 300 ]]

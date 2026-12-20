@@ -1,4 +1,4 @@
-.hero { min-height: calc(100svh - 64px); display: flex; align-items: center; }
+.hero { min-height: calc(100svh - 64px); min-height: calc(100dvh - 64px); display: flex; align-items: center; }
 .in > * { animation: up 0.9s both; }
 .in .lead { animation-delay: 0.2s; margin-top: 20px; font-size: 18px; }
 .in .acts { animation-delay: 0.4s; display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }

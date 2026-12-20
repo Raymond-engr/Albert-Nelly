@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import crypto from "crypto";
 import { getAdminClient } from "@/lib/supabase/admin";
 
+const SVIX_MAX_AGE_SECONDS = 300; // 5 minutes replay tolerance
+
 interface WebhookPayload {
   type: string;
   created_at?: string;
@@ -31,7 +33,7 @@ function parseTags(rawTags: unknown): Record<string, string> {
 }
 
 /**
- * Validates Svix / Resend webhook signature or standard HMAC signature.
+ * Validates Svix / Resend webhook signature or fallback HMAC-SHA256 hex signature.
  */
 function verifyWebhookSignature(
   rawBody: string,
@@ -43,6 +45,12 @@ function verifyWebhookSignature(
   const svixSignature = req.headers.get("svix-signature");
 
   if (svixId && svixTimestamp && svixSignature) {
+    const ts = Number(svixTimestamp);
+    const nowSec = Math.floor(Date.now() / 1000);
+    if (!Number.isFinite(ts) || Math.abs(nowSec - ts) > SVIX_MAX_AGE_SECONDS) {
+      return false;
+    }
+
     const toSign = `${svixId}.${svixTimestamp}.${rawBody}`;
     const cleanSecret = secret.startsWith("whsec_") ? secret.slice(6) : secret;
     const key = Buffer.from(cleanSecret, secret.startsWith("whsec_") ? "base64" : "utf-8");
@@ -57,13 +65,13 @@ function verifyWebhookSignature(
           return true;
         }
       } catch {
-        // continue
+        // continue checking remaining signatures
       }
     }
     return false;
   }
 
-  // Fallback to x-webhook-signature (HMAC hex)
+  // Fallback HMAC hex signature (for custom integrations / local tests)
   const hexSig = req.headers.get("x-webhook-signature");
   if (hexSig) {
     const expectedHex = crypto.createHmac("sha256", secret).update(rawBody).digest("hex");
@@ -90,6 +98,8 @@ export async function POST(req: Request) {
     if (!isValid) {
       return NextResponse.json({ error: "Invalid signature" }, { status: 401 });
     }
+  } else if (process.env.NODE_ENV === "production") {
+    return NextResponse.json({ error: "Webhook secret is not configured" }, { status: 401 });
   }
 
   let payload: WebhookPayload;
@@ -110,7 +120,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true, demo: true });
   }
 
-  // 1. Delivery & Engagement updates on campaign_recipients
+  // 1. Delivery & engagement updates on campaign_recipients and birthday_sends
   if (recipientId || emailId) {
     const updates: Record<string, unknown> = {};
 
@@ -133,7 +143,6 @@ export async function POST(req: Request) {
       }
     }
 
-    // Check birthday_sends table for email.opened
     if (emailId && eventType === "email.opened") {
       await admin
         .from("birthday_sends")
@@ -142,22 +151,42 @@ export async function POST(req: Request) {
     }
   }
 
-  // 2. Unsubscribe on hard bounces or spam complaints
+  // 2. Unsubscribe on hard bounces or spam complaints (by recipient_id tag, then provider_id fallback)
   if (eventType === "email.bounced" || eventType === "email.complained") {
+    let leadId: string | null = null;
+
     if (recipientId) {
-      // Find lead_id from recipient
       const { data: rec } = await admin
         .from("campaign_recipients")
         .select("lead_id")
         .eq("id", recipientId)
         .maybeSingle();
+      leadId = rec?.lead_id ?? null;
+    }
 
-      if (rec?.lead_id) {
-        await admin
-          .from("leads")
-          .update({ unsubscribed_at: now })
-          .eq("id", rec.lead_id);
-      }
+    if (!leadId && emailId) {
+      const { data: recByProvider } = await admin
+        .from("campaign_recipients")
+        .select("lead_id")
+        .eq("provider_id", emailId)
+        .maybeSingle();
+      leadId = recByProvider?.lead_id ?? null;
+    }
+
+    if (!leadId && emailId) {
+      const { data: bdayRec } = await admin
+        .from("birthday_sends")
+        .select("lead_id")
+        .eq("provider_id", emailId)
+        .maybeSingle();
+      leadId = bdayRec?.lead_id ?? null;
+    }
+
+    if (leadId) {
+      await admin
+        .from("leads")
+        .update({ unsubscribed_at: now })
+        .eq("id", leadId);
     }
   }
 

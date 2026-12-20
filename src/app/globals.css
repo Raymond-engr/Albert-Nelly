@@ -48,18 +48,20 @@
   body {
     font-family: var(--font-sans);
     background: var(--bg);
+    background-image: radial-gradient(color-mix(in srgb, var(--line) 42%, transparent) 1px, transparent 1px);
+    background-size: 28px 28px;
     color: var(--ink);
-    line-height: 1.5;
+    line-height: 1.55;
     overflow-x: hidden;
     padding-top: env(safe-area-inset-top, 0px);
   }
   /* Fills the notch area so scrolling content never shows behind the status bar. */
   body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 19; }
-  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.025em; line-height: 1.08; text-wrap: balance; }
   h1 { font-size: clamp(42px, 7.4vw, 80px); }
   h2 { font-size: clamp(30px, 4.4vw, 48px); margin-bottom: 1rem; }
   h3 { font-size: 20px; font-weight: 600; margin-bottom: 0.4rem; }
-  p { max-width: 54ch; margin-bottom: 0.75rem; }
+  p { max-width: 60ch; margin-bottom: 0.75rem; text-wrap: pretty; }
   a { color: var(--gd); }
   :focus-visible { outline: 3px solid var(--g); outline-offset: 3px; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -67,19 +69,17 @@
 
 /* Shared building blocks. Variants may reuse or ignore them. */
 @layer components {
+  .skip-link { position: fixed; left: 16px; top: -100px; z-index: 100; border-radius: 999px; background: var(--g); color: #06281e; padding: 10px 18px; font-size: 14px; font-weight: 600; text-decoration: none; transition: top 0.15s ease; }
+  .skip-link:focus { top: 16px; }
   .wrap { width: min(1200px, calc(100% - 2 * clamp(20px, 5vw, 48px))); margin-inline: auto; }
-  .col { max-width: 540px; }
-  .section { padding-block: clamp(72px, 11vw, 128px); }
+  .col { max-width: 560px; }
+  .section { padding-block: clamp(72px, 11vw, 132px); }
   /* The painter's-canvas frame: a mat and a hairline around every card. */
   .card { position: relative; background: var(--card); border-radius: 20px; padding: 24px; box-shadow: 0 0 0 6px var(--bg), 0 0 0 7px var(--line); }
   .chip { display: inline-block; font-size: 13px; font-weight: 600; background: var(--mint); color: var(--gd); border-radius: 999px; padding: 3px 12px; margin-bottom: 10px; }
-  .note { font-size: 14px; opacity: 0.75; }
-  .price { font-weight: 600; color: var(--gd); margin: 10px 0 14px; }
+  .note { font-size: 14px; opacity: 0.78; }
+  .price { font-weight: 600; color: var(--gd); margin: 10px 0 14px; font-variant-numeric: tabular-nums; }
   .ck { list-style: none; padding: 0; margin: 14px 0; }
   .ck li { display: flex; gap: 12px; margin-bottom: 8px; font-size: 15px; }
   .ck li::before { content: ""; flex: none; width: 6px; height: 11px; margin: 4px 6px 0 2px; border: solid var(--gd); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
 }
-
-/* Blueprint view: the Nav toggle adds .bp to <body>. */
-body.bp main * { outline: 1px dashed rgba(18, 183, 106, 0.7); outline-offset: -1px; }
-body.bp main .card { box-shadow: none; }

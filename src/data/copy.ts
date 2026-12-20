@@ -32,7 +32,7 @@ export const copy = {
   },
   work: {
     title: "Selected work.",
-    lead: "A few projects, explained well. Placeholders until the real ones arrive.",
+    lead: "A few recent projects across design, print, photography and software.",
     // Optional field used by variant two: tab names, card buttons and the labels inside the gallery and viewer.
     ui: {
       tabs: { Design: "Design", Development: "Development", Painting: "Paintings", Photography: "Photography" },
@@ -75,7 +75,7 @@ export const copy = {
     howBody: "You get introductions to our clients and shared promotion. We need your portfolio, your rates and your contact details.",
     steps: ["Register", "Chat with us on WhatsApp", "Get approved"],
     cta: "Partner with us",
-    tileNote: "Placeholder: what they do with Albert Nelly.",
+    tileNote: "Trusted partner working with Albert Nelly.",
     tileLink: "Visit site",
   },
   join: { title: "Tell us what you’re building.", lead: "A short form, then a WhatsApp chat with the team.", cta: "Let’s talk" },

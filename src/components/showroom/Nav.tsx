@@ -2,19 +2,45 @@
 
 import { useEffect, useState } from "react";
 import { OpenButton } from "@/components/shared/OpenButton";
-import { Button } from "@/components/ui/Button";
 import { site } from "@/data/site";
 import s from "./Nav.module.css";
 
 export default function Nav() {
   const [solid, setSolid] = useState(false);
   const [menu, setMenu] = useState(false);
-  const [blueprint, setBlueprint] = useState(false);
+  const [activeHref, setActiveHref] = useState<string>("");
 
   useEffect(() => {
-    const onScroll = () => setSolid(scrollY > 40);
+    const onScroll = () => {
+      setSolid(scrollY > 40);
+      if (scrollY < 180) setActiveHref("");
+    };
+    onScroll();
     addEventListener("scroll", onScroll, { passive: true });
     return () => removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const sectionIds = site.nav.map((l) => l.href.replace(/^#/, ""));
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+    if (elements.length === 0) return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target.id) {
+          setActiveHref(`#${visible[0].target.id}`);
+        }
+      },
+      { rootMargin: "-25% 0px -55% 0px", threshold: [0.1, 0.25, 0.5] }
+    );
+
+    elements.forEach((el) => io.observe(el));
+    return () => io.disconnect();
   }, []);
 
   useEffect(() => {
@@ -28,19 +54,21 @@ export default function Nav() {
     };
   }, [menu]);
 
-  const toggleBlueprint = () => {
-    const on = !blueprint;
-    setBlueprint(on);
-    document.body.classList.toggle("bp", on);
-  };
-
   return (
     <>
       <nav data-inert-on-modal className={`${s.nav} ${solid ? s.solid : ""}`} aria-label="Main">
         <a className={s.logo} href="#top"><i />{site.name}</a>
         <div className={s.links}>
-          {site.nav.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
-          <Button aria-pressed={blueprint} onClick={toggleBlueprint}>Blueprint</Button>
+          {site.nav.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              className={activeHref === l.href ? s.active : undefined}
+              aria-current={activeHref === l.href ? "location" : undefined}
+            >
+              {l.label}
+            </a>
+          ))}
           <OpenButton variant="dark">Start a conversation</OpenButton>
         </div>
         <button type="button" className={s.burger} aria-label="Open menu" aria-expanded={menu} aria-controls="mobile-menu" onClick={() => setMenu(true)}>
@@ -56,11 +84,19 @@ export default function Nav() {
             </button>
           </div>
           <nav aria-label="Sections">
-            {site.nav.map((l) => <a key={l.href} href={l.href} onClick={() => setMenu(false)}>{l.label}</a>)}
+            {site.nav.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                className={activeHref === l.href ? s.active : undefined}
+                onClick={() => setMenu(false)}
+              >
+                {l.label}
+              </a>
+            ))}
           </nav>
           <div className={s.menuActions}>
             <OpenButton variant="sun" big onClick={() => setMenu(false)}>Start a conversation</OpenButton>
-            <Button aria-pressed={blueprint} onClick={toggleBlueprint}>Blueprint view</Button>
           </div>
         </div>
       )}
