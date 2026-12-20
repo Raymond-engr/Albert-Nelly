@@ -18,7 +18,7 @@ function part(g: THREE.BufferGeometry, hex: number, at: [number, number, number]
 const box = (w: number, h: number, d: number) => new THREE.BoxGeometry(w, h, d);
 
 /**
- * Art and Painting: a small easel holding a canvas with a green brushstroke, a brush leaning on it and a paint palette.
+ * Art and Painting: a small easel holding a canvas with "AD" brushed on it in green, a brush leaning on it and a paint palette.
  * Like the GLB scenes, every top-level child is one piece with its place already baked in, so the What we do row can
  * scatter and assemble it piece by piece. `lite` (Light and Still) uses fewer curve segments.
  */
@@ -39,10 +39,17 @@ export function buildEasel(lite: boolean): THREE.Group {
   // Canvas: a mint frame behind a white board.
   root.add(part(box(1.9, 2.3, 0.07), BR, [0, 0.4, 0.04]));
   root.add(part(box(1.68, 2.08, 0.08), WH, [0, 0.4, 0.09]));
-  // The painting: one big stroke, a thin deep-green line along it, and two dabs.
-  const wave: [number, number, number][] = [[-0.6, 0.95, 0], [-0.15, 1.2, 0], [0.2, 0.7, 0], [-0.3, 0.3, 0], [0.15, -0.1, 0], [0.55, 0.1, 0]];
-  root.add(stroke(wave, 0.1, GR, 0.35, 0.17));
-  root.add(stroke(wave.map(([x, y]) => [x + 0.07, y - 0.09, 0] as [number, number, number]), 0.02, DP, 1, 0.2));
+  // The painting: "AD" in one green brushstroke, the same letters the Stage's brushstroke writes. Five strokes, drawn on the canvas.
+  const letter = (x0: number, w: number, pts: [number, number][]) => pts.map(([u, v]) => [x0 + u * w, -0.05 + 1.1 * (1 - v), 0] as [number, number, number]);
+  const arc: [number, number][] = Array.from({ length: 15 }, (_, k) => { const a = -Math.PI / 2 + (Math.PI * k) / 14; return [0.4 + 0.6 * Math.cos(a), 0.5 + 0.5 * Math.sin(a)] as [number, number]; });
+  const ad = [
+    letter(-0.78, 0.6, [[0, 1], [0.5, 0]]),
+    letter(-0.78, 0.6, [[0.5, 0], [1, 1]]),
+    letter(-0.78, 0.6, [[0.2, 0.7], [0.8, 0.7]]),
+    letter(0, 0.46, [[0, 1], [0, 0]]),
+    letter(0, 0.46, [[0, 0], ...arc, [0, 1]]),
+  ];
+  ad.forEach((pts) => root.add(stroke(pts, 0.07, GR, 0.35, 0.17)));
   root.add(part(new THREE.SphereGeometry(0.1, lite ? 8 : 14, lite ? 6 : 10), SU, [-0.5, -0.25, 0.2], [0, 0, 0], [1, 1, 0.5]));
   root.add(part(new THREE.SphereGeometry(0.07, lite ? 8 : 14, lite ? 6 : 10), CO, [-0.28, -0.5, 0.2], [0, 0, 0], [1, 1, 0.5]));
   // The brush: handle, ferrule and bristles, leaning on the canvas.

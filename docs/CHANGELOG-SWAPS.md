@@ -38,3 +38,5 @@ One line per patch: `date | patch | slots | source | deps added`.
 2026-12-20 | 0014-stage-veil-and-services-3d | Stage (main), SceneSection, StageGL | new: src/lib/gltf.ts (one shared GLTFLoader for Stage and Services), ServicesGL.tsx, serviceArt.ts (Art and Painting easel); SceneSection gets optional `veil`; Shared gets `veil`; needs 0013; no visible change until 0015 | none
 
 2026-12-20 | 0015-services-row-assemble-scatter | Services (main) + Services.module.css | needs 0014; four cards in one row (2x2 tablet, stacked phone); each card's 3D assembles and scatters with scroll; the Stage veils its fixed object while the row is on screen | none
+
+2026-12-20 | 0016-services-art-ad-lettering | serviceArt.ts (Art and Painting easel) | needs 0015; the canvas now shows "AD" in a green brushstroke instead of a wave | none
