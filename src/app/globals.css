@@ -27,6 +27,14 @@
   --line: #1f5c45; --card: #0a3326; --er: #ff8a7a; color-scheme: dark;
 }
 
+/* Tailwind's dark: variant follows the theme setting (src/lib/theme.ts), not only the device. */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) { @slot; }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme]), :root:not([data-theme]) *) { @slot; }
+  }
+}
+
 @theme inline {
   --color-paper: var(--bg);
   --color-ink: var(--ink);

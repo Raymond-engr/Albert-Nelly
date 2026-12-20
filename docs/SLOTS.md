@@ -7,12 +7,12 @@ The Showroom is a list of **slots**. `src/components/showroom/Showroom.tsx` rend
 | Slot | Main file (`src/components/showroom/`) | Kind | Reads | Must provide |
 |---|---|---|---|---|
 | `Nav` | `Nav.tsx` | client | `data/site.ts` | `data-inert-on-modal` on the `<nav>`; a mobile menu; Blueprint toggle (adds class `bp` to `<body>`); an `OpenButton` |
-| `Stage` | `Stage.tsx` + `StageArt.tsx` | client | `useScene()` | fixed background; reads `scene` and `dim`; `aria-hidden`; no content |
-| `Hero` | `Hero.tsx` | server | `data/copy.ts` | `<SceneSection scene="cv">`; one Sunbeam `OpenButton` |
+| `Stage` | `Stage.tsx` + `StageGL.tsx` + `scenes.ts` | client | `useScene()` | fixed background; GLB scenes over a flat poster rig (the Light and Still versions); reads `[data-scene]` sections and, while the Hero's slides are on screen, `[data-stage-slides]`; `aria-hidden`; no content |
+| `Hero` | `Hero.tsx` | client | `data/copy.ts` | four scroll-driven slides on a tall track; sets `data-stage-slides`, `data-stage-scene` and `data-stage-slide` for the Stage; no 3D of its own; slide 2 shows its ruler and blueprint outlines; one Sunbeam `OpenButton` per slide |
 | `About` | `About.tsx` | server | `data/copy.ts` | `id="about"`; `scene="cv"` |
 | `Services` | `Services.tsx` | client | `data/services.ts` | `id="services"`; one card per service; each card switches the scene (hover and in view); price line may be absent |
 | `Schools` | `Schools.tsx` + `RunningCosts.tsx` | server + client | `data/packages.ts` | `id="schools"`; `scene="sch"`; 3 packages; running costs table, collapsed on phones; AI tooltip |
-| `Work` | `Work.tsx` | client | `data/work.ts` | `id="work"`; `scene="sch"` **with `dim`**; Design and Development tabs; must look good with 4 items |
+| `Work` | `Work.tsx` | client | `data/work.ts`, `data/gallery.ts` | `id="work"`; `scene="sch"` **with `dim`**; Design, Development, Paintings and Photography tabs (the first two from `work`, the last two from `gallery`); must look good with 3 items per tab |
 | `Referral` | `Referral.tsx` | client | `data/referral.ts` | `id="referral"`; `scene="net"`; four steps; "Up to 10%" band; `OpenButton type="refer"` |
 | `Partners` | `Partners.tsx` | server | `data/referral.ts` | `id="partners"`; `scene="net"`; 5 to 10 logo tiles; `OpenButton type="partner"` |
 | `Join` | `Join.tsx` | server | `data/copy.ts`, `data/site.ts` | `id="join"`; `scene="bub"`; one Sunbeam `OpenButton` |
@@ -40,4 +40,8 @@ First load JS for `/` should stay small. No animation library in main. Any heavy
 
 Every `Stage` reads `useMotionMode()` (`src/hooks/useMotionMode.ts`) and honours all three modes: **full** (everything), **light** (no pointer tilt or idle float; cheaper rendering and fewer objects for 3D) and **still** (stroke already painted, no idle motion; scene changes still crossfade). The mode changes while the page is open, so a Stage reacts to changes and never reads it once. A 3D Stage calls `reportFps(fps)` from `src/lib/motion.ts` about every two seconds while it renders, so a slow device steps down by itself.
 
-Selection lives in `src/lib/motion.ts`: reduced motion, data saver, a slow connection or low memory set a ceiling, and a low frame rate lowers it further. In development only, `NEXT_PUBLIC_MOTION_MODE=full|light|still` pins the mode. Production builds ignore it.
+Selection lives in `src/lib/motion.ts`: reduced motion, data saver, a slow connection or low memory set a ceiling, and a low frame rate lowers it further. `NEXT_PUBLIC_MOTION_MODE=full|light|still` pins the mode for every visitor, in development and in production. Unset or `dynamic` adapts.
+
+## Theme
+
+`NEXT_PUBLIC_THEME` (empty = dark, `light`, `dynamic` = follows the device) is applied as `<html data-theme>`; the tokens in `globals.css` and Tailwind's `dark:` variant both follow it. A part that picks colours in code (3D materials, canvas drawing) calls `isDarkTheme()` from `src/lib/theme.ts` and never `matchMedia("(prefers-color-scheme: dark)")`.
