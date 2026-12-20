@@ -4,6 +4,7 @@ import type {
   Campaign,
   Deal,
   DealStage,
+  HighlightItem,
   Lead,
   LeadStatus,
   LeadType,
@@ -161,6 +162,19 @@ export function rowToWorkItem(row: Record<string, unknown>): WorkItem {
     result: String(row.result || ""),
     published: Boolean(row.published),
     imagePath: row.image_path ? String(row.image_path) : null,
+  };
+}
+
+export function rowToHighlight(row: Record<string, unknown>): HighlightItem {
+  return {
+    id: String(row.id),
+    kind: row.kind === "chat" ? "chat" : "photo",
+    imagePath: String(row.image_path || ""),
+    width: Number(row.width) || 0,
+    height: Number(row.height) || 0,
+    caption: String(row.caption || ""),
+    alt: String(row.alt || ""),
+    published: Boolean(row.published),
   };
 }
 

@@ -1,6 +1,6 @@
 import { call } from "./http";
 import { refreshDb } from "./store";
-import type { PackageTier, Partner, Referrer, RunningCost, ServiceItem, WorkItem } from "./types";
+import type { HighlightItem, PackageTier, Partner, Referrer, RunningCost, ServiceItem, WorkItem } from "./types";
 
 export type ServicePatch = Partial<Omit<ServiceItem, "id" | "scene">>;
 export const servicesApi = {
@@ -36,6 +36,26 @@ export const workApi = {
   },
   async remove(id: string): Promise<void> {
     await call("DELETE", `/api/control-room/work/${id}`);
+    await refreshDb();
+  },
+};
+
+export type HighlightInput = Omit<HighlightItem, "id">;
+export const highlightsApi = {
+  async create(input: HighlightInput): Promise<void> {
+    await call("POST", "/api/control-room/highlights", input);
+    await refreshDb();
+  },
+  async update(id: string, patch: Partial<HighlightInput>): Promise<void> {
+    await call("PATCH", `/api/control-room/highlights/${id}`, patch);
+    await refreshDb();
+  },
+  async move(id: string, move: "earlier" | "later"): Promise<void> {
+    await call("PATCH", `/api/control-room/highlights/${id}`, { move });
+    await refreshDb();
+  },
+  async remove(id: string): Promise<void> {
+    await call("DELETE", `/api/control-room/highlights/${id}`);
     await refreshDb();
   },
 };

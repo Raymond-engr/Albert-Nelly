@@ -128,7 +128,7 @@ export default function Stage() {
       sh.px += (tx - sh.px) * 0.08;
       sh.py += (ty - sh.py) * 0.08;
       sh.fl += ((full ? 1 : 0) - sh.fl) * 0.05; // idle float eases in and out with the mode
-      sh.wp += ((live.current.dim ? sh.wpT : 0) * (still ? 0 : full ? 1 : 0.5) - sh.wp) * 0.08; // Selected work's row turns the object a little (only while that section is the active one): full in Full, half in Light, not at all in Still
+      sh.wp += ((live.current.dim && live.current.scene === "shp" ? sh.wpT : 0) * (still ? 0 : full ? 1 : 0.5) - sh.wp) * 0.08; // Selected work's row turns the object a little (only while Selected work is the active section): full in Full, half in Light, not at all in Still
       sh.dim = live.current.dim;
       sh.veil = veilAmount();
       wrap.current?.style.setProperty("--veil", sh.veil.toFixed(3));

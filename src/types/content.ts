@@ -43,6 +43,9 @@ export type WorkItem = {
   mobile?: WorkPhoto;
 };
 
+/** A picture in the Highlights section: someone in the Albert Nelly hoodie, or a screenshot of a WhatsApp chat from a finished deal. w and h are its real pixel size. */
+export type HighlightPhoto = { id: string; kind: "photo" | "chat"; imagePath: string; w: number; h: number; caption: string; /** Empty means the site writes a default description. */ alt: string };
+
 /** Paintings and photography live in src/data/gallery.ts, separate from WorkItem so the admin work type stays as it is. */
 export type GalleryCategory = "Painting" | "Photography";
 export type GalleryItem = {
