@@ -1,7 +1,9 @@
-/* A tall track. The screen inside it stays pinned below the Nav while the four slides play. */
-.track { position: relative; height: 360svh; }
-@media (min-width: 861px) { .track { height: 430svh; } }
-.screen { position: sticky; top: env(safe-area-inset-top, 0px); height: calc(100svh - 64px); display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+/* A tall track. The screen inside it stays pinned below the Nav while the four slides play. It is pinned exactly where it
+   starts (right under the 64px Nav), so the first scroll plays a slide instead of nudging the layout up. The track is about
+   half as tall as it was, so each slide change takes about half the scrolling. */
+.track { position: relative; height: 230svh; }
+@media (min-width: 861px) { .track { height: 265svh; } }
+.screen { position: sticky; top: calc(64px + env(safe-area-inset-top, 0px)); height: calc(100svh - 64px - env(safe-area-inset-top, 0px)); display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
 @media (min-width: 861px) { .screen { justify-content: center; padding-bottom: 0; } }
 
 /* Captions share one grid cell and crossfade. On phones each one sits at the bottom of the cell. */

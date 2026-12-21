@@ -13,6 +13,7 @@ const STOPS = [0.05, 0.33, 0.63, 0.92];
 const RULER = Array.from({ length: 12 }, (_, i) => i * 80);
 
 const slideAt = (p: number) => (p < 0.17 ? 0 : p < 0.5 ? 1 : p < 0.76 ? 2 : 3);
+const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 
 /**
  * Four slides that play while the page scrolls through a tall track: the idea, UI/UX design, build, then "let's talk".
@@ -20,18 +21,28 @@ const slideAt = (p: number) => (p < 0.17 ? 0 : p < 0.5 ? 1 : p < 0.76 ? 2 : 3);
  */
 export default function Hero() {
   const track = useRef<HTMLElement>(null);
+  const screen = useRef<HTMLDivElement>(null);
   const [idx, setIdx] = useState(0);
   const scenes = copy.story.scenes;
+
+  /**
+   * Where the track sits against the pinned screen. The screen is pinned just under the Nav (its CSS `top`), so progress
+   * counts from that pin line and the range is the track height minus the screen. Nothing is lost to the first scroll.
+   */
+  const measure = () => {
+    const el = track.current, scr = screen.current;
+    if (!el || !scr) return null;
+    const pin = parseFloat(getComputedStyle(scr).top) || 0;
+    const r = el.getBoundingClientRect();
+    return { pin, top: r.top, range: Math.max(1, r.height - scr.offsetHeight) };
+  };
 
   useEffect(() => {
     let raf = 0;
     const update = () => {
       raf = 0;
-      const el = track.current;
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      const range = Math.max(1, r.height - innerHeight);
-      setIdx(slideAt(Math.min(1, Math.max(0, -r.top / range))));
+      const m = measure();
+      if (m) setIdx(slideAt(clamp01((m.pin - m.top) / m.range)));
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
     update();
@@ -45,9 +56,9 @@ export default function Hero() {
   }, []);
 
   const go = (k: number) => {
-    const el = track.current;
-    if (!el) return;
-    const top = el.getBoundingClientRect().top + scrollY + STOPS[k] * (el.offsetHeight - innerHeight);
+    const m = measure();
+    if (!m) return;
+    const top = scrollY + m.top - m.pin + STOPS[k] * m.range;
     scrollTo({ top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
 
@@ -67,7 +78,7 @@ export default function Hero() {
       data-stage-slide={idx}
       aria-label={copy.story.alt}
     >
-      <div className={s.screen}>
+      <div ref={screen} className={s.screen}>
         {/* Slide 2 only: a ruler down the left edge. Decoration. */}
         <div className={`${s.bpl} ${idx === 1 ? s.on : ""}`} aria-hidden="true">
           <div className={s.ruler}><span className={s.t1} /><span className={s.t2} /></div>

@@ -50,3 +50,5 @@ One line per patch: `date | patch | slots | source | deps added`.
 2026-12-20 | 0007-brand-logo-and-favicon | Nav, Footer, 404, emails, favicon, OG, JSON-LD logo | new: src/components/shared/Logo.tsx, --logo token, icon.svg/favicon.ico/apple-icon.png, public/logo.png, email-logo.png, og-image.png | none
 
 2026-12-20 | 0008-readable-brand-header | Nav, Footer, 404, emails | Brand component in Logo.tsx; email-logo.png replaced by email-mark.png | none
+
+2026-12-20 | 0018-hero-scroll-feel | Hero (main) + Hero.module.css | the pinned screen now sits right under the Nav from the start (no 64px nudge on the first scroll); the hero track is about half as tall (430svh to 265svh on desktop, 360svh to 230svh on phones) so each slide change takes about half the scrolling; progress and the four dots are measured from the pin line | none
