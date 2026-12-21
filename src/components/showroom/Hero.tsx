@@ -84,8 +84,10 @@ export default function Hero() {
           <div className={s.ruler}><span className={s.t1} /><span className={s.t2} /></div>
           {RULER.map((y) => <em key={y} style={{ top: y + 4 }}>{y}</em>)}
         </div>
-        <div className="wrap">
-          <div className="col">
+        {/* Slide 2 only, desktop: the dashed divider between the text column and the art. Decoration. */}
+        <span className={s.split} aria-hidden="true" />
+        <div className={`wrap ${s.wrap}`}>
+          <div className={`col ${s.col}`}>
             <div className={s.cap}>
               {caps.map((c, k) => (
                 <div key={c.key} className={`${s.c} ${idx === k ? s.on : ""}`} inert={idx !== k}>
