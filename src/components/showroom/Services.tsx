@@ -63,7 +63,7 @@ export default function Services() {
   }, [shown.length]);
 
   return (
-    <SceneSection scene="sch" veil id="services" className="section">
+    <SceneSection scene="sch" veil id="services" className={`section ${s.sec}`}>
       <div className="wrap">
         <h2>{copy.services.title}</h2>
         <div className={s.row} ref={row}>
