@@ -1,7 +1,9 @@
-/* A tall track. The screen inside it stays pinned below the Nav while the four slides play. */
-.track { position: relative; height: 360svh; }
-@media (min-width: 861px) { .track { height: 430svh; } }
-.screen { position: sticky; top: env(safe-area-inset-top, 0px); height: calc(100svh - 64px); display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+/* A tall track. The screen inside it stays pinned below the Nav while the four slides play. It is pinned exactly where it
+   starts (right under the 64px Nav), so the first scroll plays a slide instead of nudging the layout up. The track is about
+   half as tall as it was, so each slide change takes about half the scrolling. */
+.track { position: relative; height: 230svh; }
+@media (min-width: 861px) { .track { height: 265svh; } }
+.screen { position: sticky; top: calc(64px + env(safe-area-inset-top, 0px)); height: calc(100svh - 64px - env(safe-area-inset-top, 0px)); display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
 @media (min-width: 861px) { .screen { justify-content: center; padding-bottom: 0; } }
 
 /* Captions share one grid cell and crossfade. On phones each one sits at the bottom of the cell. */
@@ -39,3 +41,21 @@
 .track * { outline: 1px dashed transparent; outline-offset: -1px; transition: outline-color 0.4s; }
 .bp2 *, :global(body.bp) .track * { outline-color: rgba(18, 183, 106, 0.7); }
 @media (prefers-reduced-motion: reduce) { .ruler, .bpl em, .track * { transition: none; } }
+
+/* The blueprint frame, desktop: the text column is 480px wide, the ruler sits 17px left of the text, and a dashed divider (a gutter to the right of the
+   column) opens the right cell, where the 3D board is centred (Stage.module.css). The right cell has no box of its own, so the board never touches a line. */
+.split { display: none; }
+@media (min-width: 861px) {
+  .col { max-width: var(--hero-col); }
+  .bpl { left: max(14px, calc(var(--hero-left) - 17px)); }
+  .split { display: block; position: absolute; top: 0; bottom: 0; left: var(--hero-split); border-left: 1px dashed transparent; outline: none; pointer-events: none; transition: border-color 0.4s; }
+  .bp2 .split, :global(body.bp) .track .split { border-left-color: rgba(18, 183, 106, 0.7); }
+  .bp2 .wrap, :global(body.bp) .track .wrap { outline-color: transparent; }
+}
+/* The blueprint frame, phone: the frame starts under the Nav and closes around the 3D board as well as the text, so no dashed line cuts through the board. */
+@media (max-width: 860px) {
+  .wrap { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: flex-end; margin-top: 8px; }
+  /* The caption area is as tall as the tallest slide's text, so its own top edge reaches up into the art. The frame and the caption box inside it are enough. */
+  .bp2 .col, .bp2 .cap, :global(body.bp) .track .col, :global(body.bp) .track .cap { outline-color: transparent; }
+}
+@media (prefers-reduced-motion: reduce) { .split { transition: none; } }
