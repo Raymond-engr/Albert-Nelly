@@ -44,7 +44,9 @@
 /* The hero names its zone: h0 to h3 are its four slides, "page" is everything below. */
 @media (min-width: 861px) { .wrap[data-zone^="h"] .sc, .wrap[data-zone^="h"] .hit { --k: 1.4; } }
 @media (max-width: 860px) {
-  /* Slide 1: the board sits lower, behind the headline, and dims. The slides after it keep the board in the art area. Below the hero the board stays a faint backdrop. */
-  .wrap[data-zone="h0"] .sc { top: calc(26vh - 10px); }
-  .wrap[data-zone="h0"] .root, .wrap[data-zone="page"] .root { opacity: 0.3; }
+  /* Slide 1, as in variant three: the board sits high and its lower part is behind the headline. The text is anchored to the bottom of the
+     screen, so the board is anchored to that same bottom edge (it follows the text on tall phones) and never rises under the Nav. The slides after it keep the board in the art area. */
+  .wrap[data-zone="h0"] .sc { top: max(8px, calc(100svh - 590px)); }
+  /* Below the hero the board stays a faint backdrop. On slide 1 it is full strength once the 3D is showing; while the flat white poster stands in (loading, no WebGL) it stays dimmed so the headline is readable. */
+  .wrap[data-zone="page"] .root, .wrap[data-zone="h0"] .root:not(.gl):not(.glst) { opacity: 0.3; }
 }

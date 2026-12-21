@@ -54,3 +54,5 @@ One line per patch: `date | patch | slots | source | deps added`.
 2026-12-20 | 0018-hero-scroll-feel | Hero (main) + Hero.module.css | the pinned screen now sits right under the Nav from the start (no 64px nudge on the first scroll); the hero track is about half as tall (430svh to 265svh on desktop, 360svh to 230svh on phones) so each slide change takes about half the scrolling; progress and the four dots are measured from the pin line | none
 
 2026-12-20 | 0019-services-no-sideways-overflow | Services (main) + Services.module.css | on phones the What we do 3D canvas (40px wider than its row each side) stuck out past the screen and Chrome on Android widened and shifted the whole page; the section now clips sideways (overflow-x: clip), nothing visible is cut | none
+
+2026-12-20 | 0020-hero-phone-board-position | Stage (main) + Stage.module.css | on phones, slide 1 puts the 3D board high with its lower part behind the headline (as in variant three), anchored to the same bottom edge as the text so it follows on tall phones; the 30% dim on slide 1 is gone once the 3D is showing (the flat poster fallback keeps it so the headline stays readable) | none
