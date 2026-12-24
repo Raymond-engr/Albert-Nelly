@@ -17,6 +17,15 @@ type Item = { holder: THREE.Group; pieces: Piece[]; reach: number; lite: boolean
 
 const clamp = (n: number, a = 0, b = 1) => Math.min(b, Math.max(a, n));
 const smooth = (a: number, b: number, x: number) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+
+// How the objects join and scatter as a card crosses the screen (used by `joined` and `kept` in the frame loop).
+const NAV_H = 64; // the fixed top bar, Nav.module.css
+// Rising: the card's distance from the middle of the screen (0 = middle, 1 = screen edge) where the object is fully
+// assembled (IN_FROM) and fully scattered (IN_TO). A wider gap is a slower fly-in.
+const IN_FROM = 0.15, IN_TO = 1.08;
+// Leaving: the same, in screen heights, measured from where the card's top edge meets the Nav (negative = already under it).
+const OUT_FROM = -0.26, OUT_TO = 0.21;
+
 /** Small seeded random generator, so an object scatters the same way every time (and after a mode change). */
 const rng = (seed: number) => () => {
   seed = (seed + 0x6d2b79f5) | 0;
@@ -188,12 +197,18 @@ export default function ServicesGL({ row, ids, lit, onReady }: { row: RefObject<
       items.forEach((it, i) => {
         const r = rects[i];
         if (!it || !r) return;
-        // How close this card is to the middle of the screen: 0 in the middle, 1 at the screen edge. Cards later in the same row
-        // lag a little, so the row joins left to right as it rises and scatters right to left as it leaves.
+        // How joined together this card's object should be, from 0 (scattered) to 1 (assembled). Cards later in the same row lag
+        // a little, so the row joins left to right as it rises and scatters right to left as it leaves.
         const cy = r.top + r.height / 2;
         const col = rects.filter((o, j) => j < i && Math.abs(o.top + o.height / 2 - cy) < 20).length;
-        const d = Math.abs(cy - vh * 0.5) / (vh * 0.5) + col * 0.05;
-        const goal = still ? 1 : 1 - smooth(0.42, 0.98, d);
+        const mid = vh * 0.5;
+        // Rising into view: starts with the card's middle about 93% of the way down the screen and has landed at about 78%, so
+        // the fly-in takes about 15% of the screen height of scrolling (before: about 9%). Widen the gap to slow it down.
+        const joined = cy >= mid ? 1 - smooth(IN_FROM, IN_TO, (cy - mid) / mid + col * 0.05) : 1;
+        // Leaving: measured from the moment the card's top edge reaches the Nav, so the scatter starts as the card begins to
+        // slide under it (before it only started once the card was already hidden) and is mostly done when it is half hidden.
+        const kept = smooth(OUT_FROM, OUT_TO, (cy - (NAV_H + r.height / 2)) / vh - col * 0.025);
+        const goal = still ? 1 : Math.min(joined, kept);
         it.e = still ? 1 : it.e + (goal - it.e) * k;
         if (Math.abs(goal - it.e) > 0.0004) moving = true; else it.e = goal;
         const hvGoal = lit.current === i ? 1 : 0;
