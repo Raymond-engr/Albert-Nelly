@@ -7,8 +7,8 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        // Staff area, APIs, one-click unsubscribe links and the design variants are not for search.
-        disallow: ["/control-room", "/api/", "/unsubscribe", "/one", "/two", "/three", "/four"],
+        // Staff area, APIs, one-click unsubscribe links are not for search.
+        disallow: ["/control-room", "/api/", "/unsubscribe"],
       },
     ],
     sitemap: `${SEO_SITE_URL}/sitemap.xml`,
