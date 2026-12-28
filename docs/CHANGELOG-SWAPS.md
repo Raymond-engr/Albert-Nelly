@@ -66,3 +66,5 @@ One line per patch: `date | patch | slots | source | deps added`.
 2026-12-26 | 0024-remove-variants | routes /one to /four, src/variants, public/variants, data/one.ts | none (main unchanged) | none
 
 2026-12-26 | 0025-remove-variant-leftovers | data, nav, .env.example, package.json | needs 0024; site.mainNav renamed to nav, schools.mainLead to lead | removed: three
+
+2026-12-26 | 0026-docs-single-site | CLAUDE.md, README, SLOTS, Control Room handover | needs 0024; removed SWAP_INTO_MAIN, CONVERT_PROTOTYPE, docs/variants; patch rules now in CLAUDE.md | none
