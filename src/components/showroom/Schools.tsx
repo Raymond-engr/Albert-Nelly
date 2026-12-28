@@ -20,7 +20,7 @@ export default function Schools() {
     <SceneSection scene="sch" id="schools" className="section">
       <div className="wrap">
         <h2>{copy.schools.title}</h2>
-        <p>{copy.schools.mainLead}</p>
+        <p>{copy.schools.lead}</p>
         <div className={s.grid}>
           {packages.map((p) => (
             <article key={p.name} className={`card ${s.pkg} ${p.featured ? s.featured : ""}`}>

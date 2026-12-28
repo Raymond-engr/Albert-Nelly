@@ -3,7 +3,7 @@ import type { GalleryItem, WorkPhoto } from "@/types/content";
 const DIR = "/work/placeholder";
 const photo = (file: string, w: number, h: number, alt: string): WorkPhoto => ({ src: `${DIR}/${file}.svg`, w, h, alt });
 
-// Paintings and photography for variant two's Work tabs. Newest first.
+// Paintings and photography for the Work tabs. Newest first.
 // These use drawn placeholders. Replace each src with a real file in public/work/ (WebP, about 1200 px wide)
 // and set w and h to that file's pixel size. Both images of a pair should share the same size.
 const harvest = (file: string, alt: string) => photo(file, 500, 400, alt);

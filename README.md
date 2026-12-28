@@ -33,7 +33,7 @@ Every page uses one theme, set by `NEXT_PUBLIC_THEME` in `.env.local` (or the ho
 NEXT_PUBLIC_THEME=light   # empty = dark (whatever the device prefers) | light | dynamic = follows the device
 ```
 
-It is applied on the server as `<html data-theme>`, so there is no flash of the wrong theme. Code that picks colours itself calls `isDarkTheme()` from `src/lib/theme.ts`, never `matchMedia("(prefers-color-scheme: dark)")`. Variants one and three have their own hard-coded colours and do not follow the setting fully.
+It is applied on the server as `<html data-theme>`, so there is no flash of the wrong theme. Code that picks colours itself calls `isDarkTheme()` from `src/lib/theme.ts`, never `matchMedia("(prefers-color-scheme: dark)")`.
 
 ## Connect Supabase
 
@@ -47,8 +47,7 @@ It is applied on the server as `<html data-theme>`, so there is no flash of the 
 
 | Route | What it is |
 |---|---|
-| `/` | **Main**: the site that ships |
-| `/one` `/two` `/three` `/four` | **Spare parts** from other design iterations (empty shells, noindex) |
+| `/` | The public site |
 
 ## Structure
 
@@ -56,24 +55,23 @@ It is applied on the server as `<html data-theme>`, so there is no flash of the 
 src/
   app/                 routes, globals.css (tokens), api/leads
   components/
-    showroom/          main's slots (Nav, Stage, Hero … RegistrationPanel) + slots.ts
+    showroom/          the site's parts (Nav, Stage, Hero … RegistrationPanel) + slots.ts
     shared/            OpenButton, SceneSection (used by every slot)
     ui/                Button
-  variants/<name>/     spare parts per iteration + slots.ts
   data/                all copy, prices, lists
   hooks/ providers/    scene + registration logic
   lib/                 validation, WhatsApp link, lead submit, Supabase clients
-docs/                  SLOTS.md, CONVERT_PROTOTYPE.md, SWAP_INTO_MAIN.md
+docs/                  SLOTS.md, Control Room handover, offboarding, patch changelog
 supabase/migrations/   SQL
 patches/               .patch files from AI assistants
 ```
 
-## Mixing iterations
+## Changes from AI assistants
 
-Give an AI assistant this repo's GitHub link and `CLAUDE.md`. It will convert a prototype into `src/variants/<name>/` or swap parts into main, and hand back `.patch` files:
+Give an AI assistant this repo's GitHub link and `CLAUDE.md`. It will hand back `.patch` files:
 
 ```bash
-git apply --check patches/0003-swap-hero-from-two.patch && git apply patches/0003-swap-hero-from-two.patch
+git apply --check patches/NNNN-name.patch && git apply patches/NNNN-name.patch
 ```
 
 ## Notes

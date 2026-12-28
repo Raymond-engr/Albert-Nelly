@@ -1,6 +1,6 @@
 import type { WorkItem } from "@/types/content";
 
-// Optional fields for variant two: frame, screens, prototype (Design); url, shot, mobile (Development).
+// Optional fields: frame, screens, prototype (Design); url, shot, mobile (Development).
 // Items with an imagePath show that picture instead of the device frame.
 export const work: WorkItem[] = [
   {

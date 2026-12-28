@@ -2,13 +2,9 @@
 
 You are working on the Showroom (public site) for Albert Nelly, a tech agency. Read this file first, then the doc for your task.
 
-## Which task are you doing?
+## Read first
 
-| Task | Read |
-|---|---|
-| Turn an HTML prototype into reusable spare parts | `docs/CONVERT_PROTOTYPE.md` |
-| Replace parts of the live site (`/`) with parts from a variant | `docs/SWAP_INTO_MAIN.md` |
-| Understand what each part is and what it may touch | `docs/SLOTS.md` |
+`docs/SLOTS.md` explains what each part of the page is and what it may touch.
 
 ## Stack (do not change without saying so in your reply)
 
@@ -16,8 +12,7 @@ Next.js 16 (App Router, `src/`), React 19, TypeScript strict, Tailwind CSS v4, C
 
 ## Where things live
 
-- `/` is **main**. Its parts are in `src/components/showroom/` and are wired together in `src/components/showroom/slots.ts`.
-- `/one`, `/two`, `/three`, `/four` are **variants** (spare parts). Their parts are in `src/variants/<name>/`.
+- `/` is the site. Its parts are in `src/components/showroom/` and are wired together in `src/components/showroom/slots.ts`.
 - Copy, prices and lists live in `src/data/`. Never hard-code them in a component.
 - Registration logic is in `src/hooks/useRegistrationFlow.ts`. Saving goes through `src/lib/leads.ts` to `/api/leads` to Supabase.
 
@@ -30,7 +25,16 @@ Next.js 16 (App Router, `src/`), React 19, TypeScript strict, Tailwind CSS v4, C
 5. Every slot must survive `prefers-reduced-motion` and a 360 px wide phone.
 6. Never put secrets in `NEXT_PUBLIC_*` variables. `SUPABASE_SECRET_KEY` is server only.
 7. Before you finish: `pnpm typecheck && pnpm lint && pnpm build` (or the npm equivalents) must pass.
-8. Deliver changes as `.patch` files that apply with `git apply` on the `main` branch. Format and naming are in `docs/SWAP_INTO_MAIN.md`.
+8. Deliver changes as `.patch` files. See "Patches" below.
+
+## Patches
+
+- Base: the branch the human pushes to (currently `hero-design`, then merged to `staging` and `main`). Each patch must pass `git apply --check` on a clean checkout plus the earlier patches in your numbered list.
+- One patch per change, so the human can take or skip each one. If one depends on another, say so and number them in order.
+- Names: `NNNN-<short-kebab-description>.patch`, continuing from the last number in `docs/CHANGELOG-SWAPS.md`.
+- Create them with `git diff --cached --binary --no-color > patches/NNNN-name.patch`. No formatting-only changes or unrelated edits. Include the lockfile only when dependencies change.
+- Append one line per patch to `docs/CHANGELOG-SWAPS.md`: `date | patch name | slots | notes | deps added or removed`. This change goes inside the same patch.
+- In your reply give, for each patch: its filename, a commit message, what changes visually, new dependencies (or "none"), anything the human must do after applying, and the apply command.
 
 ## Brand in one paragraph
 
