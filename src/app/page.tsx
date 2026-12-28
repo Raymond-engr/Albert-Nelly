@@ -7,7 +7,7 @@ import { SEO_BRAND, SEO_SITE_URL, isReal, orgProfile, publicFileUrl, seo } from 
 
 export const revalidate = 300;
 
-// SEO for the root page only. Variants (/one to /four) set their own metadata and are noindex.
+// SEO for the root page.
 const ogImage = { url: orgProfile.ogImageFile, width: 1200, height: 630, alt: `${SEO_BRAND}: ideas, designed and built` };
 
 export const metadata: Metadata = {
