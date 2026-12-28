@@ -3,10 +3,10 @@ import type { SiteContent } from "@/types/site-content";
 import { ShowroomProviders } from "./Providers";
 
 /**
- * Renders the Showroom from a map of slots. Main and every variant use this same
- * component, so any slot can be swapped without touching the page structure.
+ * Renders the Showroom from a map of slots, so any slot can be replaced without
+ * touching the page structure.
  */
-export function Showroom({ slots, content, sectionOrder = DEFAULT_SECTION_ORDER }: { slots: Slots; content?: SiteContent; /** Order of the sections under the Hero. Optional; the default keeps every variant exactly as it was. */ sectionOrder?: readonly SectionName[] }) {
+export function Showroom({ slots, content, sectionOrder = DEFAULT_SECTION_ORDER }: { slots: Slots; content?: SiteContent; /** Order of the sections under the Hero. Optional; defaults to DEFAULT_SECTION_ORDER. */ sectionOrder?: readonly SectionName[] }) {
   const { Nav, Stage, Hero, Footer, WhatsAppFab, RegistrationPanel } = slots;
   return (
     <ShowroomProviders content={content}>

@@ -29,7 +29,7 @@ export type WorkItem = {
   challenge: string;
   result: string;
   imagePath?: string | null;
-  // Optional fields used by variant two. Every other part ignores them.
+  // Optional fields.
   /** Design: the device the screens sit in. Defaults to phone. */
   frame?: "phone" | "laptop";
   /** Design: 3 to 5 screens, in order. Leave out to show placeholder screens. */

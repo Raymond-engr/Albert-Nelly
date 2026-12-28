@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Brand tokens. Everything in the Showroom reads these variables, so a variant can
+/* Brand tokens. Everything in the Showroom reads these variables, so a part can
    re-skin itself by overriding them on its own wrapper element. */
 :root {
   --bg: #ffffff;
@@ -82,7 +82,7 @@
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 }
 
-/* Shared building blocks. Variants may reuse or ignore them. */
+/* Shared building blocks. */
 @layer components {
   .skip-link { position: fixed; left: 16px; top: -100px; z-index: 100; border-radius: 999px; background: var(--g); color: #06281e; padding: 10px 18px; font-size: 14px; font-weight: 600; text-decoration: none; transition: top 0.15s ease; }
   .skip-link:focus { top: 16px; }

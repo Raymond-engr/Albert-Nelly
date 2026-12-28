@@ -5,7 +5,7 @@ export const copy = {
     primary: "See what we do",
     secondary: "Start a conversation",
   },
-  // Optional fields used by variant four ("From stroke to chat"). Other parts may ignore them.
+  // The four-slide hero story.
   story: {
     lead: "Websites, apps, design and art for founders, schools and businesses.",
     scenes: [
@@ -20,14 +20,10 @@ export const copy = {
     body: "We’re a small tech agency that treats every screen like a canvas. You talk to the people who design and build your project, and every price is a conversation.",
     facts: ["Five services, one team", "Priced in naira", "You can message us before you commit to anything"],
   },
-  // `lead` is an optional field used by variant three.
-  services: { title: "What we do.", lead: "Prices are starting points. Every project is talked through on WhatsApp first." },
+  services: { title: "What we do." },
   schools: {
     title: "School packages.",
-    lead: "Compare the three side by side. Running costs are below, so nothing surprises you later.",
-    // Main no longer shows the running costs table; variants two and three still use `lead` and `costsTitle`.
-    mainLead: "Compare the three side by side. Prices are in naira, and we’re happy to talk any of them through.",
-    costsTitle: "Yearly running costs",
+    lead: "Compare the three side by side. Prices are in naira, and we’re happy to talk any of them through.",
     more: "See all features",
     cta: "Talk about this package",
     aiTooltip: "Answers questions using the school’s own documents.",
@@ -35,7 +31,7 @@ export const copy = {
   work: {
     title: "Selected works.",
     lead: "A few recent projects across design, print, photography and software.",
-    // Optional field used by variant two: tab names, card buttons and the labels inside the gallery and viewer.
+    // Tab names, card buttons and the labels inside the gallery and viewer.
     ui: {
       tabs: { Design: "Design", Development: "Development", Painting: "Paintings", Photography: "Photography" },
       want: "Want something like this?",
@@ -60,7 +56,7 @@ export const copy = {
       prototype: "Open prototype",
       screenPrev: "Previous screen",
       screenNext: "Next screen",
-      // Optional field used by main: the sideways row of works (arrows, and the name of each row for screen readers).
+      // The sideways row of works: arrows, and the name of each row for screen readers.
       scrollPrev: "Show earlier works",
       scrollNext: "Show more works",
       rowLabel: "projects",
@@ -71,8 +67,6 @@ export const copy = {
     band: "Up to 10%",
     bandNote: "Agreed for each project.",
     cta: "Become a referrer",
-    // Optional field used by variant three: a line under the title. Its sample group chat lives in src/data/referral.ts (phoneChat).
-    lead: "Introduce a client. Follow the chat in a WhatsApp group. Earn a commission when the deal closes.",
   },
   partners: {
     title: "Our partners.",
@@ -94,7 +88,7 @@ export const copy = {
     talk: "Start a conversation",
     brushAlt: "",
   },
-  // Main only. The section shows when the control room has at least one published highlight (see Highlights.tsx).
+  // The section shows when the control room has at least one published highlight (see Highlights.tsx).
   highlights: {
     title: "Highlights.",
     lead: "Partners and the team in the Albert Nelly hoodie, and a few chats that ended in a deal.",

@@ -18,7 +18,7 @@ export type PhoneMessage = {
 export type PhoneItem = { day: string } | PhoneMessage;
 
 /**
- * The sample WhatsApp group in variant three's phone, seen from the referrer's side ("You" is on the right).
+ * The sample WhatsApp group in the Referral phone, seen from the referrer's side ("You" is on the right).
  * The story follows the four steps: introduce, chat, deal, earn. About six messages is the right length.
  */
 export const phoneChat = {

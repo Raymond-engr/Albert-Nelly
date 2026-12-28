@@ -64,3 +64,5 @@ One line per patch: `date | patch | slots | source | deps added`.
 2026-12-22 | 0023-schools-desktop-card-inset | Schools (main) + Schools.module.css | from 1200px the three package cards sit 24px in from each side of the section (38px from 1296px) and their own side padding goes from 24px to 16px, so no line that fits on one line today wraps; phones and tablets are unchanged | none
 
 2026-12-26 | 0024-remove-variants | routes /one to /four, src/variants, public/variants, data/one.ts | none (main unchanged) | none
+
+2026-12-26 | 0025-remove-variant-leftovers | data, nav, .env.example, package.json | needs 0024; site.mainNav renamed to nav, schools.mainLead to lead | removed: three
