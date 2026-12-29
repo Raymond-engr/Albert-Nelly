@@ -16,6 +16,8 @@
 .c p { margin: 0 0 16px; }
 .c .lead { margin-top: 16px; font-size: 18px; }
 .acts { display: flex; gap: 12px; flex-wrap: wrap; }
+/* Phone layout: stacked, so the floating chat button never sits on the second button. */
+@media (max-width: 860px) { .acts { flex-direction: column; align-items: flex-start; } }
 @media (prefers-reduced-motion: reduce) { .c { transition: none; transform: none; } }
 
 .dots { display: flex; align-items: center; margin-top: 10px; }

@@ -62,6 +62,28 @@ function heroSlide(): { id: string; slide: string } | null {
   return r.top <= mid && r.bottom > mid ? { id: el.dataset.stageScene ?? "cv", slide: el.dataset.stageSlide ?? "0" } : null;
 }
 
+/**
+ * Phone layout, hero slides: the size and top of the art, read from where the text really is.
+ * It grows with screens bigger than a 360px phone, and shrinks or moves up only if it would run into the text.
+ * Slide 1 may sit behind the headline but stops above the body text; the other slides stop above their label.
+ */
+function fitArt(slide: number): { k: number; top: number } | null {
+  if (innerWidth > 860) return null;
+  const screenEl = document.querySelector<HTMLElement>("[data-stage-slides] > div");
+  const cap = screenEl?.querySelector<HTMLElement>(`[data-cap="${slide}"]`);
+  const limitEl = slide === 0 ? cap?.querySelector("p") : cap;
+  if (!screenEl || !limitEl) return null;
+  const s = screenEl.getBoundingClientRect();
+  const vh = screenEl.offsetHeight + 64;
+  const half = slide === 0 ? 190 : 170; // half the height of the art at scale 1
+  const grow = Math.max(1, Math.min(1.6, innerWidth / 367, vh / 660));
+  const min = 72, max = limitEl.getBoundingClientRect().top - s.top + 64 - 10; // under the Nav, above the text
+  const k = Math.min(0.62 * grow, Math.max(0.2, (max - min) / (2 * half)));
+  const usual = slide === 0 ? Math.max(208, vh - 390) : Math.max(vh * 0.14 + 140, vh * 0.35); // centre of the art
+  const centre = Math.max(min + half * k, Math.min(usual, max - half * k));
+  return { k, top: centre - 200 };
+}
+
 /** Fixed background: the 3D story (GLB scenes) over a flat poster rig that doubles as the Light and Still versions. */
 export default function Stage() {
   const { scene, dim } = useScene();
@@ -117,6 +139,11 @@ export default function Stage() {
         : still ? { w: { [live.current.scene]: 1 } as Record<string, number>, active: live.current.scene as string } : target();
       const zone = hs ? `h${hs.slide}` : "page";
       if (wrap.current && wrap.current.dataset.zone !== zone) wrap.current.dataset.zone = zone;
+      const fit = hs ? fitArt(Number(hs.slide)) : null;
+      if (fit && wrap.current) {
+        wrap.current.style.setProperty("--pk", fit.k.toFixed(3));
+        wrap.current.style.setProperty("--pt", `${Math.round(fit.top)}px`);
+      }
       const tg = tgt.w;
       let gs = 0;
       SCENE_ORDER.forEach((id, i) => {

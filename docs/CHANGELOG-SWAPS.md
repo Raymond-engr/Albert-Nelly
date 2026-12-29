@@ -68,3 +68,8 @@ One line per patch: `date | patch | slots | source | deps added`.
 2026-12-26 | 0025-remove-variant-leftovers | data, nav, .env.example, package.json | needs 0024; site.mainNav renamed to nav, schools.mainLead to lead | removed: three
 
 2026-12-26 | 0026-docs-single-site | CLAUDE.md, README, SLOTS, Control Room handover | needs 0024; removed SWAP_INTO_MAIN, CONVERT_PROTOTYPE, docs/variants; patch rules now in CLAUDE.md | none
+2026-12-28 | 0027-about-drop-small | about | copy only | none
+2026-12-28 | 0028-fit-small-phones-and-tablets | all | under 360px shows the 360 layout; upright 700-860px shows the 640 layout; minimum width now 320 | none
+2026-12-28 | 0029-hero-stack-buttons | hero | phones and upright tablets | none
+2026-12-28 | 0030-stage-fit-art-to-screen | stage, hero | needs 0029; phone layout only; all three motion modes | none
+2026-12-28 | 0031-stage-sharper-big-screens | stage | Full only; Spark 10 and desktop unchanged | none

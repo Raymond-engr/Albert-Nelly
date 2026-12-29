@@ -75,6 +75,8 @@ export default function StageGL({ shared, lite, still, onReady }: { shared: RefO
     const canvas = ref.current;
     if (!canvas) return;
     const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    // Big phones and upright tablets show the canvas enlarged, so Full mode draws more pixels there.
+    if (!liteRef.current && innerWidth >= 400 && innerWidth <= 860) renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
     renderer.setSize(600, 600, false);
     const scene = new THREE.Scene();
     const cam = new THREE.PerspectiveCamera(35, 1, 0.1, 50);

@@ -30,6 +30,10 @@ export const metadata: Metadata = {
 // Browser bar colour per theme (the brand constants Forest Night and white).
 const bar = { dark: "#06281e", light: "#ffffff" };
 
+// Phones narrower than 360px get the 360px layout, uniformly scaled down by the browser. Upright tablets (700 to 860px)
+// get the 640px layout, scaled up. Every other screen keeps its own width. Desktop browsers ignore this tag.
+const FIT_SCREEN = `(function(){function f(){var w=screen.width,v=w<360?360:w>=700&&w<=860&&matchMedia('(orientation: portrait)').matches?640:0;var c=v?'width='+v+', viewport-fit=cover':'width=device-width, initial-scale=1, viewport-fit=cover';document.querySelectorAll('meta[name="viewport"]').forEach(function(m){if(m.getAttribute('content')!==c)m.setAttribute('content',c)})}f();new MutationObserver(f).observe(document.head,{childList:true,subtree:true,attributes:true,attributeFilter:['content']});addEventListener('orientationchange',function(){setTimeout(f,200)})})();`;
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -43,7 +47,8 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" data-theme={themeSetting === "dynamic" ? undefined : themeSetting} className={`${sora.variable} ${inter.variable}`}>
-      <body>{children}</body>
+      <body>
+        <script dangerouslySetInnerHTML={{ __html: FIT_SCREEN }} />{children}</body>
     </html>
   );
 }
