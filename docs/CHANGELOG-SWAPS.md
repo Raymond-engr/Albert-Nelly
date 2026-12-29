@@ -72,3 +72,4 @@ One line per patch: `date | patch | slots | source | deps added`.
 2026-12-28 | 0028-fit-small-phones-and-tablets | all | under 360px shows the 360 layout; upright 700-860px shows the 640 layout; minimum width now 320 | none
 2026-12-28 | 0029-hero-stack-buttons | hero | phones and upright tablets | none
 2026-12-28 | 0030-stage-fit-art-to-screen | stage, hero | needs 0029; phone layout only; all three motion modes | none
+2026-12-28 | 0031-stage-sharper-big-screens | stage | Full only; Spark 10 and desktop unchanged | none
