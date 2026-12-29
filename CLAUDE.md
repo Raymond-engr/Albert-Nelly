@@ -22,7 +22,7 @@ Next.js 16 (App Router, `src/`), React 19, TypeScript strict, Tailwind CSS v4, C
 2. Touch only what your task names. One patch, one purpose.
 3. Be light: no new dependency unless the task needs it. Say so in your reply and in the patch description.
 4. Text and buttons are real DOM text. Nothing essential lives only in 3D or in an image.
-5. Every slot must survive `prefers-reduced-motion` and a 360 px wide phone.
+5. Every slot must survive `prefers-reduced-motion` and a 320 px wide phone (below 360 px the browser shows the 360 px layout scaled down: `FIT_SCREEN` in `src/app/layout.tsx`).
 6. Never put secrets in `NEXT_PUBLIC_*` variables. `SUPABASE_SECRET_KEY` is server only.
 7. Before you finish: `pnpm typecheck && pnpm lint && pnpm build` (or the npm equivalents) must pass.
 8. Deliver changes as `.patch` files. See "Patches" below.

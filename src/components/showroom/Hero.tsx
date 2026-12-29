@@ -90,7 +90,7 @@ export default function Hero() {
           <div className={`col ${s.col}`}>
             <div className={s.cap}>
               {caps.map((c, k) => (
-                <div key={c.key} className={`${s.c} ${idx === k ? s.on : ""}`} inert={idx !== k}>
+                <div key={c.key} data-cap={k} className={`${s.c} ${idx === k ? s.on : ""}`} inert={idx !== k}>
                   {c.label && <small>{c.label}</small>}
                   {k === 0 ? <h1>{c.title}</h1> : <h2>{c.title}</h2>}
                   <p className={k === 0 ? s.lead : ""}>{c.body}</p>

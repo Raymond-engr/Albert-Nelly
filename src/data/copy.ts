@@ -17,7 +17,7 @@ export const copy = {
   },
   about: {
     title: "Where art meets technology.",
-    body: "We’re a small tech agency that treats every screen like a canvas. You talk to the people who design and build your project, and every price is a conversation.",
+    body: "We’re a tech agency that treats every screen like a canvas. You talk to the people who design and build your project, and every price is a conversation.",
     facts: ["Five services, one team", "Priced in naira", "You can message us before you commit to anything"],
   },
   services: { title: "What we do." },
